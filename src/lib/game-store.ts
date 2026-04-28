@@ -1,0 +1,177 @@
+import { createInitialQuestions, CATEGORY_NAMES } from "@/lib/quiz-data";
+import {
+  REVEAL_DURATIONS,
+  type GameState,
+  type HostAction,
+  type Team,
+} from "@/types/game";
+
+export function createInitialState(): GameState {
+  return {
+    categories: [...CATEGORY_NAMES],
+    questions: createInitialQuestions(),
+    teams: [
+      { id: "teamA", name: "Hold A", score: 0, color: "var(--pink)" },
+      { id: "teamB", name: "Hold B", score: 0, color: "var(--teal)" },
+    ],
+    activeQuestion: null,
+    latestScoreEvent: null,
+    updatedAt: Date.now(),
+  };
+}
+
+function updateTeam(
+  teams: Team[],
+  teamId: Team["id"],
+  updater: (team: Team) => Team,
+): Team[] {
+  return teams.map((team) => (team.id === teamId ? updater(team) : team));
+}
+
+export function applyAction(currentState: GameState, action: HostAction): GameState {
+  switch (action.type) {
+    case "select-question": {
+      const question = currentState.questions.find((item) => item.id === action.questionId);
+      if (!question || question.asked) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        activeQuestion: {
+          questionId: action.questionId,
+          revealDuration: REVEAL_DURATIONS[0],
+          isAnswerRevealed: false,
+          playbackNonce: 1,
+        },
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "set-reveal-duration": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        activeQuestion: {
+          ...currentState.activeQuestion,
+          revealDuration: action.revealDuration,
+          playbackNonce: currentState.activeQuestion.playbackNonce + 1,
+        },
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "reveal-answer": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        activeQuestion: {
+          ...currentState.activeQuestion,
+          isAnswerRevealed: true,
+        },
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "close-question": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        questions: currentState.questions.map((question) =>
+          question.id === currentState.activeQuestion?.questionId
+            ? { ...question, asked: true }
+            : question,
+        ),
+        activeQuestion: null,
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "cancel-question": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        activeQuestion: null,
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "award-question": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      const winningQuestion = currentState.questions.find(
+        (question) => question.id === currentState.activeQuestion?.questionId,
+      );
+
+      if (!winningQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        teams: updateTeam(currentState.teams, action.teamId, (team) => ({
+          ...team,
+          score: team.score + winningQuestion.points,
+        })),
+        latestScoreEvent: {
+          teamId: action.teamId,
+          points: winningQuestion.points,
+          at: Date.now(),
+        },
+        questions: currentState.questions.map((question) =>
+          question.id === winningQuestion.id ? { ...question, asked: true } : question,
+        ),
+        activeQuestion: null,
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "adjust-score": {
+      return {
+        ...currentState,
+        teams: updateTeam(currentState.teams, action.teamId, (team) => ({
+          ...team,
+          score: team.score + action.delta,
+        })),
+        latestScoreEvent:
+          action.delta > 0
+            ? {
+                teamId: action.teamId,
+                points: action.delta,
+                at: Date.now(),
+              }
+            : currentState.latestScoreEvent,
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "rename-team": {
+      return {
+        ...currentState,
+        teams: updateTeam(currentState.teams, action.teamId, (team) => ({
+          ...team,
+          name: action.name.trim() || team.name,
+        })),
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "reset-game": {
+      return createInitialState();
+    }
+  }
+}

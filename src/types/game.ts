@@ -1,0 +1,77 @@
+export const POINT_VALUES = [100, 200, 300, 400, 500] as const;
+export const REVEAL_DURATIONS = [1, 3, 10] as const;
+
+export type RevealDuration = (typeof REVEAL_DURATIONS)[number] | "full";
+
+export type QuizQuestion = {
+  id: string;
+  categoryId: string;
+  categoryName: string;
+  points: (typeof POINT_VALUES)[number];
+  audioSrc: string;
+  answer: string;
+  asked: boolean;
+};
+
+export type Team = {
+  id: "teamA" | "teamB";
+  name: string;
+  score: number;
+  color: string;
+};
+
+export type ActiveQuestion = {
+  questionId: string;
+  revealDuration: RevealDuration;
+  isAnswerRevealed: boolean;
+  playbackNonce: number;
+};
+
+export type GameState = {
+  categories: string[];
+  questions: QuizQuestion[];
+  teams: Team[];
+  activeQuestion: ActiveQuestion | null;
+  latestScoreEvent: {
+    teamId: Team["id"];
+    points: number;
+    at: number;
+  } | null;
+  updatedAt: number;
+};
+
+export type HostAction =
+  | {
+      type: "select-question";
+      questionId: string;
+    }
+  | {
+      type: "set-reveal-duration";
+      revealDuration: RevealDuration;
+    }
+  | {
+      type: "reveal-answer";
+    }
+  | {
+      type: "close-question";
+    }
+  | {
+      type: "cancel-question";
+    }
+  | {
+      type: "award-question";
+      teamId: Team["id"];
+    }
+  | {
+      type: "adjust-score";
+      teamId: Team["id"];
+      delta: number;
+    }
+  | {
+      type: "rename-team";
+      teamId: Team["id"];
+      name: string;
+    }
+  | {
+      type: "reset-game";
+    };

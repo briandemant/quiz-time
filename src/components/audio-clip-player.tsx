@@ -1,0 +1,48 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { getClipLength } from "@/lib/audio";
+import type { RevealDuration } from "@/types/game";
+
+type AudioClipPlayerProps = {
+  src: string | undefined;
+  revealDuration: RevealDuration | undefined;
+  playbackNonce: number | undefined;
+};
+
+export function AudioClipPlayer({
+  src,
+  revealDuration,
+  playbackNonce,
+}: AudioClipPlayerProps) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !src || !revealDuration || playbackNonce === undefined) {
+      return;
+    }
+
+    const clipLength = getClipLength(revealDuration);
+    audio.pause();
+    audio.currentTime = 0;
+    void audio.play();
+
+    if (clipLength === null) {
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      audio.pause();
+      audio.currentTime = 0;
+    }, clipLength * 1000);
+
+    return () => window.clearTimeout(timeout);
+  }, [src, revealDuration, playbackNonce]);
+
+  if (!src) {
+    return null;
+  }
+
+  return <audio ref={audioRef} src={src} preload="metadata" />;
+}
