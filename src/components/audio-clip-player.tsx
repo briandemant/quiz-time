@@ -9,6 +9,7 @@ type AudioClipPlayerProps = {
   revealDuration: RevealDuration | undefined;
   playbackNonce: number | undefined;
   enabled?: boolean;
+  stopNonce?: number;
 };
 
 export function AudioClipPlayer({
@@ -16,8 +17,19 @@ export function AudioClipPlayer({
   revealDuration,
   playbackNonce,
   enabled = true,
+  stopNonce,
 }: AudioClipPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) {
+      return;
+    }
+
+    audio.pause();
+    audio.currentTime = 0;
+  }, [stopNonce]);
 
   useEffect(() => {
     const audio = audioRef.current;

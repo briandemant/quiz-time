@@ -66,10 +66,17 @@ export function HostScreen({ initialState }: HostScreenProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-3xl uppercase md:text-5xl">Vaertskontrol</h1>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold uppercase">{isSaving ? "Gemmer..." : "Synkroniseret"}</span>
             <button
               type="button"
               className="quiz-button bg-[var(--danger)] px-4 py-2"
+              onClick={() => sendAction({ type: "stop-audio" })}
+            >
+              NODSTOP LYD
+            </button>
+            <span className="text-sm font-semibold uppercase">{isSaving ? "Gemmer..." : "Synkroniseret"}</span>
+            <button
+              type="button"
+              className="quiz-button bg-[var(--orange)] px-4 py-2"
               onClick={() => {
                 const confirmed = window.confirm(
                   "Er du sikker på, at du vil nulstille spillet?",

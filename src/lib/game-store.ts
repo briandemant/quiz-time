@@ -18,6 +18,7 @@ export function createInitialState(): GameState {
       { id: "teamB", name: "Hold B", score: 0, color: "var(--teal)" },
     ],
     activeQuestion: null,
+    audioStopNonce: 0,
     latestScoreEvent: null,
     updatedAt: Date.now(),
   };
@@ -63,6 +64,18 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           revealDuration: action.revealDuration,
           playbackNonce: currentState.activeQuestion.playbackNonce + 1,
         },
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "stop-audio": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        audioStopNonce: currentState.audioStopNonce + 1,
         updatedAt: Date.now(),
       };
     }

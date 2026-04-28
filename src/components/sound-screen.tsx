@@ -62,6 +62,7 @@ export function SoundScreen({ initialState }: SoundScreenProps) {
         revealDuration={state.activeQuestion?.revealDuration}
         playbackNonce={state.activeQuestion?.playbackNonce}
         enabled={audioEnabled}
+        stopNonce={state.audioStopNonce}
       />
     </main>
   );

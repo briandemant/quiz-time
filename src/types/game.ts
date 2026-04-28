@@ -32,6 +32,7 @@ export type GameState = {
   questions: QuizQuestion[];
   teams: Team[];
   activeQuestion: ActiveQuestion | null;
+  audioStopNonce: number;
   latestScoreEvent: {
     teamId: Team["id"];
     points: number;
@@ -61,6 +62,9 @@ export type HostAction =
   | {
       type: "award-question";
       teamId: Team["id"];
+    }
+  | {
+      type: "stop-audio";
     }
   | {
       type: "adjust-score";

@@ -33,13 +33,18 @@ export async function getStoredGameState(): Promise<GameState> {
   const hasMigrationChanges = migratedQuestions.some(
     (question, index) => question !== parsedState.questions[index],
   );
+  const migratedAudioStopNonce =
+    typeof parsedState.audioStopNonce === "number" ? parsedState.audioStopNonce : 0;
 
-  if (!hasMigrationChanges) {
+  const needsAudioStopMigration = parsedState.audioStopNonce !== migratedAudioStopNonce;
+
+  if (!hasMigrationChanges && !needsAudioStopMigration) {
     return parsedState;
   }
 
   const migratedState: GameState = {
     ...parsedState,
+    audioStopNonce: migratedAudioStopNonce,
     questions: migratedQuestions,
     updatedAt: Date.now(),
   };
