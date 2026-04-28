@@ -12,7 +12,7 @@ export function QuizGrid({ state, onPickQuestion }: QuizGridProps) {
       {state.categories.map((category, categoryIndex) => (
         <div
           key={category}
-          className="panel min-h-24 px-2 py-3 text-center text-sm font-bold uppercase md:min-h-28 md:px-3 md:py-4 md:text-base"
+          className="panel flex min-h-24 items-center justify-center px-2 py-3 text-center text-2xl font-bold uppercase leading-tight md:min-h-28 md:px-3 md:py-4 md:text-4xl"
           style={{
             background:
               categoryIndex % 2 === 0
@@ -42,7 +42,9 @@ export function QuizGrid({ state, onPickQuestion }: QuizGridProps) {
               type="button"
               disabled={isDisabled || !onPickQuestion}
               onClick={() => onPickQuestion?.(question.id)}
-              className="quiz-button min-h-20 text-2xl font-black md:min-h-24 md:text-4xl disabled:cursor-not-allowed disabled:opacity-35"
+              className={`quiz-button min-h-20 text-2xl font-black md:min-h-24 md:text-4xl ${
+                isDisabled ? "cursor-not-allowed opacity-35" : ""
+              }`}
             >
               {question.asked ? "X" : points}
             </button>

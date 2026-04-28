@@ -7,3 +7,23 @@ export function getClipLength(duration: RevealDuration): number | null {
 
   return duration;
 }
+
+export function formatRevealDuration(duration: RevealDuration | undefined): string {
+  if (!duration) {
+    return "-";
+  }
+
+  if (duration === "full") {
+    return "For evigt";
+  }
+
+  if (duration < 1) {
+    return `${Math.round(duration * 1000)}ms`;
+  }
+
+  if (duration === 1) {
+    return "1s";
+  }
+
+  return `${duration}s`;
+}

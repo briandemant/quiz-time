@@ -1,6 +1,9 @@
-import { createInitialQuestions, CATEGORY_NAMES } from "@/lib/quiz-data";
 import {
+  createInitialQuestions,
+  CATEGORY_NAMES,
   REVEAL_DURATIONS,
+} from "@/lib/quiz-data";
+import {
   type GameState,
   type HostAction,
   type Team,
@@ -42,7 +45,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           questionId: action.questionId,
           revealDuration: REVEAL_DURATIONS[0],
           isAnswerRevealed: false,
-          playbackNonce: 1,
+          playbackNonce: 0,
         },
         updatedAt: Date.now(),
       };

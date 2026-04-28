@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-6 p-6 text-center md:gap-8 md:p-10">
+    <main className="mx-auto flex w-full max-w-[67.2rem] flex-1 flex-col items-center justify-center gap-6 p-6 text-center md:gap-8 md:p-10">
       <div className="panel w-full p-6 md:p-8">
         <h1 className="font-display text-5xl uppercase md:text-7xl">Quiz Time</h1>
         <p className="mt-3 text-lg font-semibold md:text-2xl">

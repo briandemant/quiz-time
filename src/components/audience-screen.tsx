@@ -1,6 +1,5 @@
 "use client";
 
-import { AudioClipPlayer } from "@/components/audio-clip-player";
 import { QuizGrid } from "@/components/quiz-grid";
 import { ScoreBoard } from "@/components/score-board";
 import { useGameState } from "@/hooks/use-game-state";
@@ -41,41 +40,41 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
   const overlayOriginY = ((activeGridRow + 0.5) / totalGridRows) * 100;
 
   return (
-    <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-8">
+    <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-8">
       <section className="panel p-4 text-center md:p-5">
         <h1 className="font-display text-4xl uppercase md:text-6xl">Musikquiz-aften</h1>
       </section>
 
       <section className="relative">
         <QuizGrid state={state} />
-
-        {activeQuestion && (
-          <div
-            className="audience-reveal-overlay absolute inset-0 z-20 flex items-center justify-center overflow-hidden rounded-2xl p-4 md:p-8"
-            style={
-              {
-                "--origin-x": `${overlayOriginX}%`,
-                "--origin-y": `${overlayOriginY}%`,
-              } as CSSProperties
-            }
-          >
-            <div className="audience-question-modal panel w-full max-w-4xl text-center text-[var(--ink)] p-5 md:p-10">
-              <p className="font-display text-3xl uppercase md:text-6xl">Spiller nu</p>
-              <p className="mt-3 text-xl font-black md:text-4xl">
-                {activeQuestion.categoryName} - {activeQuestion.points}
-              </p>
-              <p className="mt-3 text-lg font-bold md:text-2xl">
-                Klip: {state.activeQuestion?.revealDuration === "full" ? "Hele sangen" : `${state.activeQuestion?.revealDuration}s`}
-              </p>
-              {state.activeQuestion?.isAnswerRevealed ? (
-                <p className="mt-5 text-3xl font-black md:text-5xl">Svar: {activeQuestion.answer}</p>
-              ) : (
-                <p className="mt-5 text-xl font-black md:text-3xl">Hvilken sang er det?</p>
-              )}
-            </div>
-          </div>
-        )}
       </section>
+
+      {activeQuestion && (
+        <div
+          className="audience-reveal-overlay fixed inset-0 z-[120] flex items-center justify-center p-4 md:p-8"
+          style={
+            {
+              "--origin-x": `${overlayOriginX}%`,
+              "--origin-y": `${overlayOriginY}%`,
+            } as CSSProperties
+          }
+        >
+          <div className="audience-question-modal panel w-full max-w-4xl p-5 text-center text-[var(--ink)] md:p-10">
+            <p className="font-display text-3xl uppercase md:text-6xl">Spiller nu</p>
+            <p className="mt-3 pb-[10px] text-xl font-black md:text-4xl">
+              {activeQuestion.categoryName} - {activeQuestion.points}
+            </p>
+            {state.activeQuestion?.isAnswerRevealed ? (
+              <div
+                className="mt-5 text-3xl font-black md:text-5xl"
+                dangerouslySetInnerHTML={{ __html: activeQuestion.answer }}
+              />
+            ) : (
+              <p className="mt-5 text-xl font-black md:text-3xl">Hvilken sang er det?</p>
+            )}
+          </div>
+        </div>
+      )}
 
       <section>
         <ScoreBoard
@@ -84,12 +83,6 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
           highlightPoints={highlightPoints}
         />
       </section>
-
-      <AudioClipPlayer
-        src={activeQuestion?.audioSrc}
-        revealDuration={state.activeQuestion?.revealDuration}
-        playbackNonce={state.activeQuestion?.playbackNonce}
-      />
     </main>
   );
 }

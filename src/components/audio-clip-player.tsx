@@ -8,18 +8,27 @@ type AudioClipPlayerProps = {
   src: string | undefined;
   revealDuration: RevealDuration | undefined;
   playbackNonce: number | undefined;
+  enabled?: boolean;
 };
 
 export function AudioClipPlayer({
   src,
   revealDuration,
   playbackNonce,
+  enabled = true,
 }: AudioClipPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !src || !revealDuration || playbackNonce === undefined) {
+    if (
+      !enabled ||
+      !audio ||
+      !src ||
+      !revealDuration ||
+      playbackNonce === undefined ||
+      playbackNonce <= 0
+    ) {
       return;
     }
 

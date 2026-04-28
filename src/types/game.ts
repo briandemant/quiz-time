@@ -1,5 +1,5 @@
 export const POINT_VALUES = [100, 200, 300, 400, 500] as const;
-export const REVEAL_DURATIONS = [1, 3, 10] as const;
+import type { REVEAL_DURATIONS } from "@/lib/quiz-data";
 
 export type RevealDuration = (typeof REVEAL_DURATIONS)[number] | "full";
 

@@ -1,11 +1,25 @@
 import { POINT_VALUES, type QuizQuestion } from "@/types/game";
 
+export const REVEAL_DURATIONS = [0.5, 0.75, 1, 2,3,5, 10] as const;
+
+const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
+  "cat-1-100": "rick.mp3",
+};
+
+const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
+  "cat-1-100": "<i>Rick Ashley</i><br> Never Gonna Give You Up",
+};
+
+export function getAudioSrcForQuestionId(questionId: string): string {
+  return `/api/audio/${AUDIO_FILE_BY_QUESTION_ID[questionId] ?? `${questionId}.mp3`}`;
+}
+
 export const CATEGORY_NAMES = [
-  "One-hit wonders",
-  "Filmsoundtracks",
-  "90'er bangers",
-  "Syng-med hits",
-  "Gaet introen",
+  "Speedrun",
+  "Karaoke",
+  "Kronologi",
+  "Transmogrif",
+  "Hits",
 ] as const;
 
 const defaultAnswers = [
@@ -29,8 +43,10 @@ export function createInitialQuestions(): QuizQuestion[] {
         categoryId,
         categoryName,
         points,
-        audioSrc: `/audio/${questionId}.mp3`,
-        answer: `${categoryName}: ${defaultAnswers[pointIndex]}`,
+        audioSrc: getAudioSrcForQuestionId(questionId),
+        answer:
+          ANSWER_BY_QUESTION_ID[questionId] ??
+          `${categoryName}: ${defaultAnswers[pointIndex]}`,
         asked: false,
       });
     });

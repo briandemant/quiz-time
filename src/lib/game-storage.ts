@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { applyAction, createInitialState } from "@/lib/game-store";
+import { getAudioSrcForQuestionId } from "@/lib/quiz-data";
 import type { GameState, HostAction } from "@/types/game";
 
 const dataDir = path.join(process.cwd(), ".data");
@@ -20,7 +21,31 @@ async function ensureStateFile(): Promise<void> {
 export async function getStoredGameState(): Promise<GameState> {
   await ensureStateFile();
   const rawState = await readFile(stateFilePath, "utf8");
-  return JSON.parse(rawState) as GameState;
+  const parsedState = JSON.parse(rawState) as GameState;
+
+  const migratedQuestions = parsedState.questions.map((question) => {
+    const expectedAudioSrc = getAudioSrcForQuestionId(question.id);
+    return question.audioSrc === expectedAudioSrc
+      ? question
+      : { ...question, audioSrc: expectedAudioSrc };
+  });
+
+  const hasMigrationChanges = migratedQuestions.some(
+    (question, index) => question !== parsedState.questions[index],
+  );
+
+  if (!hasMigrationChanges) {
+    return parsedState;
+  }
+
+  const migratedState: GameState = {
+    ...parsedState,
+    questions: migratedQuestions,
+    updatedAt: Date.now(),
+  };
+
+  await writeFile(stateFilePath, JSON.stringify(migratedState, null, 2), "utf8");
+  return migratedState;
 }
 
 export async function dispatchStoredAction(action: HostAction): Promise<GameState> {

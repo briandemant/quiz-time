@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AudioClipPlayer } from "@/components/audio-clip-player";
 import { QuizGrid } from "@/components/quiz-grid";
 import { useGameState } from "@/hooks/use-game-state";
+import { formatRevealDuration } from "@/lib/audio";
+import { REVEAL_DURATIONS } from "@/lib/quiz-data";
 import { getQuestionById } from "@/lib/selectors";
-import { REVEAL_DURATIONS, type GameState, type Team } from "@/types/game";
+import { type GameState, type Team } from "@/types/game";
 
 type HostScreenProps = {
   initialState: GameState;
@@ -60,7 +61,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
   const activeQuestion = getQuestionById(state, state.activeQuestion?.questionId);
 
   return (
-    <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-6">
+    <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-6">
       <section className="panel p-4 md:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-3xl uppercase md:text-5xl">Vaertskontrol</h1>
@@ -69,7 +70,17 @@ export function HostScreen({ initialState }: HostScreenProps) {
             <button
               type="button"
               className="quiz-button bg-[var(--danger)] px-4 py-2"
-              onClick={() => sendAction({ type: "reset-game" })}
+              onClick={() => {
+                const confirmed = window.confirm(
+                  "Er du sikker på, at du vil nulstille spillet?",
+                );
+
+                if (!confirmed) {
+                  return;
+                }
+
+                void sendAction({ type: "reset-game" });
+              }}
             >
               Nulstil spil
             </button>
@@ -105,7 +116,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
                       })
                     }
                   >
-                    Afspil {duration}s
+                    Afspil {formatRevealDuration(duration)}
                   </button>
                 ))}
                 <button
@@ -118,7 +129,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
                     })
                   }
                 >
-                  Afspil hele
+                  Afspil for evigt
                 </button>
                 <button
                   type="button"
@@ -152,10 +163,13 @@ export function HostScreen({ initialState }: HostScreenProps) {
                 ))}
               </div>
               <p className="mt-4 text-base font-semibold">
-                Aktivt klip: {state.activeQuestion?.revealDuration === "full" ? "Hele sangen" : `${state.activeQuestion?.revealDuration}s`}
+                Aktivt klip: {formatRevealDuration(state.activeQuestion?.revealDuration)}
               </p>
               {state.activeQuestion?.isAnswerRevealed && (
-                <p className="mt-2 text-lg font-black">Svar: {activeQuestion.answer}</p>
+                <div
+                  className="mt-2 text-lg font-black"
+                  dangerouslySetInnerHTML={{ __html: activeQuestion.answer }}
+                />
               )}
             </>
           ) : (
@@ -179,11 +193,6 @@ export function HostScreen({ initialState }: HostScreenProps) {
         </div>
       </section>
 
-      <AudioClipPlayer
-        src={activeQuestion?.audioSrc}
-        revealDuration={state.activeQuestion?.revealDuration}
-        playbackNonce={state.activeQuestion?.playbackNonce}
-      />
     </main>
   );
 }
