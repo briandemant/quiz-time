@@ -2,19 +2,25 @@ import { POINT_VALUES, type QuizQuestion } from "@/types/game";
 
 export const REVEAL_DURATIONS = [0.5, 0.75, 1, 2,3,5, 10] as const;
 
-export const SPEEDRUN_CLIP_DURATION_OPTIONS = [0.5, 0.75, 1, 1.5, 2, 2.5, 3, 5] as const;
-
-const SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS: Record<number, number> = {
-  100: 0.75,
-  200: 1,
-  300: 1.5,
-  400: 2,
-  500: 2.5,
+export const SPEEDRUN_CLIP_DURATIONS: Record<number, number[]> = {
+  100: [0.2, 0.5, 0.75, 1, 1.8],
+  200: [0.4, 0.6, 0.8,  1.4,1.6],
+  300: [0.3,0.5,  1, 2,  4,4.8],
+  400: [0.5,   1, 2, 3, 4.3, 8],
+  500: [0.5, 0.8, 1.1, 2,3.65, 4.5],
 };
 
+const SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS: Record<number, number> = {
+  100: 0.5,
+  200: 0.2,
+  300: 0.5,
+  400: 0.5,
+  500: 0.5,
+};
+ 
 const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
-  "cat-1-100": "rick.mp3",
-  "cat-1-200": "sweet.mp3",
+  "cat-1-100": "sweet.mp3",
+  "cat-1-200": "rick.mp3",
   "cat-1-300": "eye.mp3",
   "cat-1-400": "black.mp3",
   "cat-1-500": "take.mp3",
@@ -27,8 +33,8 @@ const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
 };
 
 const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
-  "cat-1-100": "<i>Rick Ashley</i><br>Never Gonna Give You Up",
-  "cat-1-200": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
+  "cat-1-100": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
+  "cat-1-200": "<i>Rick Ashley</i><br>Never Gonna Give You Up",
   "cat-1-300": "<i>Survivor</i><br>Eye of the Tiger",
   "cat-1-400": "<i>AC/DC</i><br>Back in Black", 
   "cat-1-500": "<i>a-ha</i><br>Take On Me", 
@@ -52,6 +58,7 @@ const PROMPT_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-3-300": "Hvilken rækkefølge?",
   "cat-3-400": "Hvilken rækkefølge?",
   "cat-3-500": "Hvilken rækkefølge?",
+  "cat-5-500": "Hvilke sange er det?",
 };
 
 const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
@@ -139,6 +146,10 @@ export function getDefaultRevealDurationForQuestion(
   }
 
   return SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS[points] ?? 1;
+}
+
+export function getSpeedrunClipDurationsForPoints(points: number): number[] {
+  return SPEEDRUN_CLIP_DURATIONS[points] ?? REVEAL_DURATIONS;
 }
 
 export const CATEGORY_NAMES = [
