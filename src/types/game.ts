@@ -1,7 +1,6 @@
 export const POINT_VALUES = [100, 200, 300, 400, 500] as const;
-import type { REVEAL_DURATIONS } from "@/lib/quiz-data";
 
-export type RevealDuration = (typeof REVEAL_DURATIONS)[number] | "full";
+export type RevealDuration = number | "full";
 
 export type QuizQuestion = {
   id: string;
