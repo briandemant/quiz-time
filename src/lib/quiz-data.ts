@@ -8,8 +8,12 @@ const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-1-300": "eye.mp3",
   "cat-1-400": "black.mp3",
   "cat-1-500": "take.mp3",
-  "cat-2-100": "november.mp3",
-  "cat-2-200": "alive.mp3",
+
+  "cat-2-100": "alive.mp3",
+  "cat-2-200": "november.mp3",
+  "cat-2-300": "trans.mp3",
+  "cat-2-400": "love.mp3",
+  "cat-2-500": "walkman.mp3",
 };
 
 const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
@@ -17,7 +21,19 @@ const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-1-200": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
   "cat-1-300": "<i>Survivor</i><br>Eye of the Tiger",
   "cat-1-400": "<i>AC/DC</i><br>Back in Black", 
-  "cat-1-500": "<i>a-ha</i><br>Take On Me",
+  "cat-1-500": "<i>a-ha</i><br>Take On Me", 
+
+  "cat-2-100": "<i>Bee Gees</i><br>Stayin' Alive",
+  "cat-2-200": "<i>Nik & Jay</i><br>Novembervej",
+  "cat-2-300": "<i>Transparent & Glasslike</i><br>Carpark North",
+  "cat-2-400": "<i>Love Will Keep You Warm</i><br>Swan Lee", 
+  "cat-2-500": "<i>Hej Matematik</i><br>Walkman",
+ 
+  "cat-5-200": "Temaet fra Pippi Langstrømpe",
+  "cat-5-100": "Old Macdonald had a farm",
+  "cat-5-300": "Oh when the saints go marching in",
+  "cat-5-400": "Love me tender", 
+  "cat-5-500": "<i>Meget laaang liste</i>",
 };
 
 const PROMPT_BY_QUESTION_ID: Partial<Record<string, string>> = {
