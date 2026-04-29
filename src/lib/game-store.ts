@@ -1,7 +1,7 @@
 import {
   createInitialQuestions,
   CATEGORY_NAMES,
-  REVEAL_DURATIONS,
+  getDefaultRevealDurationForQuestion,
 } from "@/lib/quiz-data";
 import {
   type GameState,
@@ -47,7 +47,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
         ...currentState,
         activeQuestion: {
           questionId: action.questionId,
-          revealDuration: REVEAL_DURATIONS[0],
+          revealDuration: getDefaultRevealDurationForQuestion(question.categoryId, question.points),
           isAnswerRevealed: false,
           playbackNonce: 0,
         },

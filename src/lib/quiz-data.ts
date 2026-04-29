@@ -2,6 +2,16 @@ import { POINT_VALUES, type QuizQuestion } from "@/types/game";
 
 export const REVEAL_DURATIONS = [0.5, 0.75, 1, 2,3,5, 10] as const;
 
+export const SPEEDRUN_CLIP_DURATION_OPTIONS = [0.5, 0.75, 1, 1.5, 2, 2.5, 3, 5] as const;
+
+const SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS: Record<number, number> = {
+  100: 0.75,
+  200: 1,
+  300: 1.5,
+  400: 2,
+  500: 2.5,
+};
+
 const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-1-100": "rick.mp3",
   "cat-1-200": "sweet.mp3",
@@ -118,6 +128,17 @@ export function getAudioSrcForQuestionId(questionId: string): string {
 
 export function getPromptForQuestionId(questionId: string): string {
   return PROMPT_BY_QUESTION_ID[questionId] ?? "Hvilken sang er det?";
+}
+
+export function getDefaultRevealDurationForQuestion(
+  categoryId: string,
+  points: number,
+): number | "full" {
+  if (categoryId !== "cat-1") {
+    return "full";
+  }
+
+  return SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS[points] ?? 1;
 }
 
 export const CATEGORY_NAMES = [

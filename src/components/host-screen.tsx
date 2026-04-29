@@ -4,7 +4,7 @@ import { useState } from "react";
 import { QuizGrid } from "@/components/quiz-grid";
 import { useGameState } from "@/hooks/use-game-state";
 import { formatRevealDuration } from "@/lib/audio";
-import { REVEAL_DURATIONS } from "@/lib/quiz-data";
+import { SPEEDRUN_CLIP_DURATION_OPTIONS } from "@/lib/quiz-data";
 import { getQuestionById } from "@/lib/selectors";
 import { type GameState, type Team } from "@/types/game";
 
@@ -123,21 +123,25 @@ export function HostScreen({ initialState }: HostScreenProps) {
                 {activeQuestion.categoryName} - {activeQuestion.points}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {REVEAL_DURATIONS.map((duration) => (
-                  <button
-                    key={duration}
-                    type="button"
-                    className="quiz-button px-4 py-2"
-                    onClick={() =>
-                      sendAction({
-                        type: "set-reveal-duration",
-                        revealDuration: duration,
-                      })
-                    }
-                  >
-                    Afspil {formatRevealDuration(duration)}
-                  </button>
-                ))}
+                {activeQuestion.categoryId === "cat-1" && (
+                  <>
+                    {SPEEDRUN_CLIP_DURATION_OPTIONS.map((duration) => (
+                      <button
+                        key={duration}
+                        type="button"
+                        className="quiz-button px-4 py-2"
+                        onClick={() =>
+                          sendAction({
+                            type: "set-reveal-duration",
+                            revealDuration: duration,
+                          })
+                        }
+                      >
+                        Afspil {formatRevealDuration(duration)}
+                      </button>
+                    ))}
+                  </>
+                )}
 
                 {activeQuestion.categoryId === "cat-2" && (
                   <button
@@ -167,14 +171,14 @@ export function HostScreen({ initialState }: HostScreenProps) {
                 </button>
                 <button
                   type="button"
-                  className="quiz-button bg-[var(--pink)] px-4 py-2"
+                  className="quiz-button bg-[var(--teal)] px-4 py-2"
                   onClick={() => sendAction({ type: "reveal-answer" })}
                 >
                   Vis svar
                 </button>
                 <button
                   type="button"
-                  className="quiz-button bg-white px-4 py-2"
+                  className="quiz-button bg-[color:color-mix(in_oklab,var(--ink)_18%,white)] px-4 py-2"
                   onClick={() => sendAction({ type: "cancel-question" })}
                 >
                   Annuller
