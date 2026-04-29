@@ -4,22 +4,104 @@ export const REVEAL_DURATIONS = [0.5, 0.75, 1, 2,3,5, 10] as const;
 
 const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-1-100": "rick.mp3",
-  "cat-1-200": "black.mp3",
+  "cat-1-200": "sweet.mp3",
   "cat-1-300": "eye.mp3",
-  "cat-1-400": "sweet.mp3",
+  "cat-1-400": "black.mp3",
   "cat-1-500": "take.mp3",
+  "cat-2-100": "november.mp3",
+  "cat-2-200": "alive.mp3",
 };
 
 const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-1-100": "<i>Rick Ashley</i><br>Never Gonna Give You Up",
-  "cat-1-200": "<i>AC/DC</i><br>Back in Black", 
+  "cat-1-200": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
   "cat-1-300": "<i>Survivor</i><br>Eye of the Tiger",
-  "cat-1-400": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
+  "cat-1-400": "<i>AC/DC</i><br>Back in Black", 
   "cat-1-500": "<i>a-ha</i><br>Take On Me",
 };
 
+const PROMPT_BY_QUESTION_ID: Partial<Record<string, string>> = {
+  "cat-3-100": "Hvilken rækkefølge?",
+  "cat-3-200": "Hvilken rækkefølge?",
+  "cat-3-300": "Hvilken rækkefølge?",
+  "cat-3-400": "Hvilken rækkefølge?",
+  "cat-3-500": "Hvilken rækkefølge?",
+};
+
+const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
+  Record<string, { title: string; release: string }[]>
+> = {
+  "cat-3-100": [
+    { title: "Take On Me", release: "1985" },
+    { title: "Billie Jean", release: "1983" },
+    { title: "Sweet Child O’ Mine", release: "1988" },
+  ],
+  "cat-3-200": [
+    { title: "Like a Virgin", release: "1984" },
+    { title: "Livin’ on a Prayer", release: "1986" },
+    { title: "Never Gonna Give You Up", release: "1987" },
+  ],
+  "cat-3-300": [
+    { title: "Eye of the Tiger", release: "1982" },
+    { title: "Africa", release: "1982" },
+    { title: "With or Without You", release: "1987" },
+  ],
+  "cat-3-400": [
+    { title: "Girls Just Want to Have Fun", release: "1983" },
+    { title: "Beat It", release: "1982" },
+    { title: "Vogue", release: "1990" },
+  ],
+  "cat-3-500": [
+    { title: "Blue Monday", release: "1983" },
+    { title: "Smells Like Teen Spirit", release: "1991" },
+    { title: "Thriller", release: "1982" },
+  ],
+};
+
+function getReleaseSortValue(release: string): number {
+  const yearMatch = release.match(/\b(19|20)\d{2}\b/);
+  if (!yearMatch) {
+    return Number.MAX_SAFE_INTEGER;
+  }
+
+  return Number.parseInt(yearMatch[0], 10);
+}
+
+function shuffleSongs(songs: { title: string; release: string }[]): {
+  title: string;
+  release: string;
+}[] {
+  const randomized = [...songs];
+
+  for (let i = randomized.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [randomized[i], randomized[j]] = [randomized[j], randomized[i]];
+  }
+
+  return randomized;
+}
+
+function getChronologyAnswer(questionId: string): string | null {
+  const songs = CHRONOLOGY_SONGS_BY_QUESTION_ID[questionId];
+  if (!songs || songs.length === 0) {
+    return null;
+  }
+
+  const sortedSongs = [...songs].sort(
+    (a, b) => getReleaseSortValue(a.release) - getReleaseSortValue(b.release),
+  );
+
+  return sortedSongs
+    .map((song) => `${song.title}, ${song.release}`)
+    .join("<br>");
+}
+
 export function getAudioSrcForQuestionId(questionId: string): string {
   return `/api/audio/${AUDIO_FILE_BY_QUESTION_ID[questionId] ?? `${questionId}.mp3`}`;
+}
+
+export function getPromptForQuestionId(questionId: string): string {
+  return PROMPT_BY_QUESTION_ID[questionId] ?? "Hvilken sang er det?";
 }
 
 export const CATEGORY_NAMES = [
@@ -52,9 +134,14 @@ export function createInitialQuestions(): QuizQuestion[] {
         categoryName,
         points,
         audioSrc: getAudioSrcForQuestionId(questionId),
+        chronologySongs: CHRONOLOGY_SONGS_BY_QUESTION_ID[questionId]
+          ? shuffleSongs(CHRONOLOGY_SONGS_BY_QUESTION_ID[questionId])
+          : undefined,
         answer:
+          getChronologyAnswer(questionId) ??
           ANSWER_BY_QUESTION_ID[questionId] ??
           `${categoryName}: ${defaultAnswers[pointIndex]}`,
+        prompt: getPromptForQuestionId(questionId),
         asked: false,
       });
     });

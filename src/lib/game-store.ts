@@ -19,6 +19,9 @@ export function createInitialState(): GameState {
     ],
     activeQuestion: null,
     audioStopNonce: 0,
+    audioControlNonce: 0,
+    audioControlCommand: null,
+    isAudioPaused: false,
     latestScoreEvent: null,
     updatedAt: Date.now(),
   };
@@ -48,6 +51,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           isAnswerRevealed: false,
           playbackNonce: 0,
         },
+        isAudioPaused: false,
         updatedAt: Date.now(),
       };
     }
@@ -64,6 +68,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           revealDuration: action.revealDuration,
           playbackNonce: currentState.activeQuestion.playbackNonce + 1,
         },
+        isAudioPaused: false,
         updatedAt: Date.now(),
       };
     }
@@ -76,6 +81,35 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
       return {
         ...currentState,
         audioStopNonce: currentState.audioStopNonce + 1,
+        isAudioPaused: false,
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "pause-audio": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        audioControlNonce: currentState.audioControlNonce + 1,
+        audioControlCommand: "pause",
+        isAudioPaused: true,
+        updatedAt: Date.now(),
+      };
+    }
+
+    case "resume-audio": {
+      if (!currentState.activeQuestion) {
+        return currentState;
+      }
+
+      return {
+        ...currentState,
+        audioControlNonce: currentState.audioControlNonce + 1,
+        audioControlCommand: "resume",
+        isAudioPaused: false,
         updatedAt: Date.now(),
       };
     }

@@ -10,6 +10,8 @@ type AudioClipPlayerProps = {
   playbackNonce: number | undefined;
   enabled?: boolean;
   stopNonce?: number;
+  controlNonce?: number;
+  controlCommand?: "pause" | "resume" | null;
 };
 
 export function AudioClipPlayer({
@@ -18,6 +20,8 @@ export function AudioClipPlayer({
   playbackNonce,
   enabled = true,
   stopNonce,
+  controlNonce,
+  controlCommand,
 }: AudioClipPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -30,6 +34,22 @@ export function AudioClipPlayer({
     audio.pause();
     audio.currentTime = 0;
   }, [stopNonce]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !enabled || !controlCommand) {
+      return;
+    }
+
+    if (controlCommand === "pause") {
+      audio.pause();
+      return;
+    }
+
+    if (controlCommand === "resume") {
+      void audio.play();
+    }
+  }, [controlNonce, controlCommand, enabled]);
 
   useEffect(() => {
     const audio = audioRef.current;

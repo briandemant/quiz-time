@@ -10,6 +10,11 @@ export type QuizQuestion = {
   points: (typeof POINT_VALUES)[number];
   audioSrc: string;
   answer: string;
+  prompt?: string;
+  chronologySongs?: {
+    title: string;
+    release: string;
+  }[];
   asked: boolean;
 };
 
@@ -33,6 +38,9 @@ export type GameState = {
   teams: Team[];
   activeQuestion: ActiveQuestion | null;
   audioStopNonce: number;
+  audioControlNonce: number;
+  audioControlCommand: "pause" | "resume" | null;
+  isAudioPaused: boolean;
   latestScoreEvent: {
     teamId: Team["id"];
     points: number;
@@ -65,6 +73,12 @@ export type HostAction =
     }
   | {
       type: "stop-audio";
+    }
+  | {
+      type: "pause-audio";
+    }
+  | {
+      type: "resume-audio";
     }
   | {
       type: "adjust-score";

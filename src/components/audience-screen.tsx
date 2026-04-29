@@ -64,13 +64,25 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
             <p className="mt-3 pb-[10px] text-xl font-black md:text-4xl">
               {activeQuestion.categoryName} - {activeQuestion.points}
             </p>
+            {activeQuestion.categoryId === "cat-3" && !state.activeQuestion?.isAnswerRevealed && (
+              <div
+                className="mt-2 text-xl font-black leading-relaxed md:text-3xl"
+                dangerouslySetInnerHTML={{
+                  __html: (activeQuestion.chronologySongs ?? [])
+                    .map((song) => song.title)
+                    .join("<br>"),
+                }}
+              />
+            )}
             {state.activeQuestion?.isAnswerRevealed ? (
               <div
                 className="mt-5 text-3xl font-black md:text-5xl"
                 dangerouslySetInnerHTML={{ __html: activeQuestion.answer }}
               />
             ) : (
-              <p className="mt-5 text-xl font-black md:text-3xl">Hvilken sang er det?</p>
+              <p className="mt-5 text-xl font-black md:text-3xl">
+                {activeQuestion.prompt ?? "Hvilken sang er det?"}
+              </p>
             )}
           </div>
         </div>

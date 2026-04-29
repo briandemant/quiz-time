@@ -35,16 +35,31 @@ export async function getStoredGameState(): Promise<GameState> {
   );
   const migratedAudioStopNonce =
     typeof parsedState.audioStopNonce === "number" ? parsedState.audioStopNonce : 0;
+  const migratedAudioControlNonce =
+    typeof parsedState.audioControlNonce === "number" ? parsedState.audioControlNonce : 0;
+  const migratedAudioControlCommand =
+    parsedState.audioControlCommand === "pause" || parsedState.audioControlCommand === "resume"
+      ? parsedState.audioControlCommand
+      : null;
+  const migratedIsAudioPaused =
+    typeof parsedState.isAudioPaused === "boolean" ? parsedState.isAudioPaused : false;
 
   const needsAudioStopMigration = parsedState.audioStopNonce !== migratedAudioStopNonce;
+  const needsAudioControlMigration =
+    parsedState.audioControlNonce !== migratedAudioControlNonce ||
+    parsedState.audioControlCommand !== migratedAudioControlCommand ||
+    parsedState.isAudioPaused !== migratedIsAudioPaused;
 
-  if (!hasMigrationChanges && !needsAudioStopMigration) {
+  if (!hasMigrationChanges && !needsAudioStopMigration && !needsAudioControlMigration) {
     return parsedState;
   }
 
   const migratedState: GameState = {
     ...parsedState,
     audioStopNonce: migratedAudioStopNonce,
+    audioControlNonce: migratedAudioControlNonce,
+    audioControlCommand: migratedAudioControlCommand,
+    isAudioPaused: migratedIsAudioPaused,
     questions: migratedQuestions,
     updatedAt: Date.now(),
   };

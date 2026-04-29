@@ -95,11 +95,23 @@ export function HostScreen({ initialState }: HostScreenProps) {
         </div>
       </section>
 
-      <section>
+      <section className="relative">
         <QuizGrid
           state={state}
           onPickQuestion={(questionId) => sendAction({ type: "select-question", questionId })}
         />
+
+        {activeQuestion && (
+          <div className="absolute inset-0 z-30 flex items-center justify-center rounded-2xl bg-[color:color-mix(in_oklab,var(--ink)_52%,transparent)] p-4 backdrop-blur-[2px] md:p-6">
+            <div className="panel w-full max-w-4xl p-5 text-center md:p-8">
+              <p className="font-display text-3xl uppercase md:text-5xl">Fasit</p>
+              <div
+                className="mt-4 text-2xl font-black md:text-4xl"
+                dangerouslySetInnerHTML={{ __html: activeQuestion.answer }}
+              />
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-[2fr_1fr]">
@@ -126,6 +138,21 @@ export function HostScreen({ initialState }: HostScreenProps) {
                     Afspil {formatRevealDuration(duration)}
                   </button>
                 ))}
+
+                {activeQuestion.categoryId === "cat-2" && (
+                  <button
+                    type="button"
+                    className="quiz-button bg-[var(--teal)] px-4 py-2"
+                    onClick={() =>
+                      sendAction({
+                        type: state.isAudioPaused ? "resume-audio" : "pause-audio",
+                      })
+                    }
+                  >
+                    {state.isAudioPaused ? "Genoptag" : "Pause"}
+                  </button>
+                )}
+
                 <button
                   type="button"
                   className="quiz-button bg-[var(--teal)] px-4 py-2"
