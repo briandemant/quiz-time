@@ -44,6 +44,12 @@ const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-2-300": "<i>Transparent & Glasslike</i><br>Carpark North",
   "cat-2-400": "<i>Love Will Keep You Warm</i><br>Swan Lee", 
   "cat-2-500": "<i>Hej Matematik</i><br>Walkman",
+
+  "cat-4-100": "<i>Anne Linet</i><br>Smuk og Dejlig",
+  "cat-4-200": "<i>Thomas Helmig</i><br>Det er mig der står herude og banker på",
+  "cat-4-300": "<i>Avril Lavigne</i><br>Skater Boy",
+  "cat-4-400": "<i>Lex og Klatten</i><br>For Kendt til Det Her Sted", 
+  "cat-4-500": "<i>De Eneste To</i><br>Jeg har ikke lyst til at dø", 
  
   "cat-5-200": "Temaet fra Pippi Langstrømpe",
   "cat-5-100": "Old Macdonald had a farm",
@@ -65,7 +71,7 @@ const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
   Record<string, { title: string; release: string }[]>
 > = {
   "cat-3-100": [
-    { title: "Take On Me", release: "1985" },
+    { title: "", release: "1985" },
     { title: "Billie Jean", release: "1983" },
     { title: "Sweet Child O’ Mine", release: "1988" },
   ],
