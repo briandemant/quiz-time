@@ -71,29 +71,29 @@ const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
   Record<string, { title: string; release: string }[]>
 > = {
   "cat-3-100": [
-    { title: "", release: "1985" },
-    { title: "Billie Jean", release: "1983" },
-    { title: "Sweet Child O’ Mine", release: "1988" },
+    { title: "Isn't She Lovely - Stevie Wonder", release: "1976" },
+    { title: "Hit Me Baby One More Time - Britney Spears", release: "1999" },
+    { title: "Baby - Justin Bieber", release: "2010" },
   ],
   "cat-3-200": [
-    { title: "Like a Virgin", release: "1984" },
-    { title: "Livin’ on a Prayer", release: "1986" },
-    { title: "Never Gonna Give You Up", release: "1987" },
+    { title: "Its Raining Men - Weather Girls", release: "1982" },
+    { title: "Umbrella - Rihanna", release: "2007" },
+    { title: "Thunder - Imagine Dragons", release: "2017" },
   ],
   "cat-3-300": [
-    { title: "Eye of the Tiger", release: "1982" },
-    { title: "Africa", release: "1982" },
-    { title: "With or Without You", release: "1987" },
+    { title: "Midt om natten - Kim Larsen", release: "1983" },
+    { title: "Drunk in the morning - Lukas Graham", release: "2012" },
+    { title: "Tidligt op - Gilli", release: "2016" },
   ],
   "cat-3-400": [
-    { title: "Girls Just Want to Have Fun", release: "1983" },
-    { title: "Beat It", release: "1982" },
-    { title: "Vogue", release: "1990" },
+    { title: "From Paris to Berlin - Infernal", release: "2004" },
+    { title: "Barcelona - George Ezra", release: "2015" },
+    { title: "Amsterdam - Nephew", release: "2018" },
   ],
   "cat-3-500": [
-    { title: "Blue Monday", release: "1983" },
+    { title: "Does your mother know - ABBA", release: "1979" },
+    { title: "Girls just wanna have fun - Cindy Lauper", release: "1983" },
     { title: "Smells Like Teen Spirit", release: "1991" },
-    { title: "Thriller", release: "1982" },
   ],
 };
 
