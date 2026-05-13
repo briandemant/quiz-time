@@ -1,0 +1,357 @@
+{
+  "categories": [
+    "Speedrun",
+    "Karaoke",
+    "Kronologi",
+    "Transmogrif",
+    "Hits"
+  ],
+  "questions": [
+    {
+      "id": "cat-1-100",
+      "categoryId": "cat-1",
+      "categoryName": "Speedrun",
+      "points": 100,
+      "audioSrc": "/api/audio/sweet.mp3",
+      "answer": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-1-200",
+      "categoryId": "cat-1",
+      "categoryName": "Speedrun",
+      "points": 200,
+      "audioSrc": "/api/audio/rick.mp3",
+      "answer": "<i>Rick Ashley</i><br>Never Gonna Give You Up",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-1-300",
+      "categoryId": "cat-1",
+      "categoryName": "Speedrun",
+      "points": 300,
+      "audioSrc": "/api/audio/eye.mp3",
+      "answer": "<i>Survivor</i><br>Eye of the Tiger",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-1-400",
+      "categoryId": "cat-1",
+      "categoryName": "Speedrun",
+      "points": 400,
+      "audioSrc": "/api/audio/black.mp3",
+      "answer": "<i>AC/DC</i><br>Back in Black",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-1-500",
+      "categoryId": "cat-1",
+      "categoryName": "Speedrun",
+      "points": 500,
+      "audioSrc": "/api/audio/take.mp3",
+      "answer": "<i>a-ha</i><br>Take On Me",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-2-100",
+      "categoryId": "cat-2",
+      "categoryName": "Karaoke",
+      "points": 100,
+      "audioSrc": "/api/audio/alive.mp3",
+      "answer": "<i>Bee Gees</i><br>Stayin' Alive",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-2-200",
+      "categoryId": "cat-2",
+      "categoryName": "Karaoke",
+      "points": 200,
+      "audioSrc": "/api/audio/november.mp3",
+      "answer": "<i>Nik & Jay</i><br>Novembervej",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-2-300",
+      "categoryId": "cat-2",
+      "categoryName": "Karaoke",
+      "points": 300,
+      "audioSrc": "/api/audio/trans.mp3",
+      "answer": "<i>Transparent & Glasslike</i><br>Carpark North",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-2-400",
+      "categoryId": "cat-2",
+      "categoryName": "Karaoke",
+      "points": 400,
+      "audioSrc": "/api/audio/love.mp3",
+      "answer": "<i>Love Will Keep You Warm</i><br>Swan Lee",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-2-500",
+      "categoryId": "cat-2",
+      "categoryName": "Karaoke",
+      "points": 500,
+      "audioSrc": "/api/audio/walkman.mp3",
+      "answer": "<i>Hej Matematik</i><br>Walkman",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-3-100",
+      "categoryId": "cat-3",
+      "categoryName": "Kronologi",
+      "points": 100,
+      "audioSrc": "/api/audio/cat-3-100.mp3",
+      "chronologySongs": [
+        {
+          "title": "Hit Me Baby One More Time - Britney Spears",
+          "release": "1999"
+        },
+        {
+          "title": "Baby - Justin Bieber",
+          "release": "2010"
+        },
+        {
+          "title": "Isn't She Lovely - Stevie Wonder",
+          "release": "1976"
+        }
+      ],
+      "answer": "Isn't She Lovely - Stevie Wonder, 1976<br>Hit Me Baby One More Time - Britney Spears, 1999<br>Baby - Justin Bieber, 2010",
+      "prompt": "Hvilken rækkefølge?",
+      "asked": false
+    },
+    {
+      "id": "cat-3-200",
+      "categoryId": "cat-3",
+      "categoryName": "Kronologi",
+      "points": 200,
+      "audioSrc": "/api/audio/cat-3-200.mp3",
+      "chronologySongs": [
+        {
+          "title": "Its Raining Men - Weather Girls",
+          "release": "1982"
+        },
+        {
+          "title": "Umbrella - Rihanna",
+          "release": "2007"
+        },
+        {
+          "title": "Thunder - Imagine Dragons",
+          "release": "2017"
+        }
+      ],
+      "answer": "Its Raining Men - Weather Girls, 1982<br>Umbrella - Rihanna, 2007<br>Thunder - Imagine Dragons, 2017",
+      "prompt": "Hvilken rækkefølge?",
+      "asked": false
+    },
+    {
+      "id": "cat-3-300",
+      "categoryId": "cat-3",
+      "categoryName": "Kronologi",
+      "points": 300,
+      "audioSrc": "/api/audio/cat-3-300.mp3",
+      "chronologySongs": [
+        {
+          "title": "Midt om natten - Kim Larsen",
+          "release": "1983"
+        },
+        {
+          "title": "Tidligt op - Gilli",
+          "release": "2016"
+        },
+        {
+          "title": "Drunk in the morning - Lukas Graham",
+          "release": "2012"
+        }
+      ],
+      "answer": "Midt om natten - Kim Larsen, 1983<br>Drunk in the morning - Lukas Graham, 2012<br>Tidligt op - Gilli, 2016",
+      "prompt": "Hvilken rækkefølge?",
+      "asked": false
+    },
+    {
+      "id": "cat-3-400",
+      "categoryId": "cat-3",
+      "categoryName": "Kronologi",
+      "points": 400,
+      "audioSrc": "/api/audio/cat-3-400.mp3",
+      "chronologySongs": [
+        {
+          "title": "From Paris to Berlin - Infernal",
+          "release": "2004"
+        },
+        {
+          "title": "Barcelona - George Ezra",
+          "release": "2015"
+        },
+        {
+          "title": "Amsterdam - Nephew",
+          "release": "2018"
+        }
+      ],
+      "answer": "From Paris to Berlin - Infernal, 2004<br>Barcelona - George Ezra, 2015<br>Amsterdam - Nephew, 2018",
+      "prompt": "Hvilken rækkefølge?",
+      "asked": false
+    },
+    {
+      "id": "cat-3-500",
+      "categoryId": "cat-3",
+      "categoryName": "Kronologi",
+      "points": 500,
+      "audioSrc": "/api/audio/cat-3-500.mp3",
+      "chronologySongs": [
+        {
+          "title": "Does your mother know - ABBA",
+          "release": "1979"
+        },
+        {
+          "title": "Smells Like Teen Spirit",
+          "release": "1991"
+        },
+        {
+          "title": "Girls just wanna have fun - Cindy Lauper",
+          "release": "1983"
+        }
+      ],
+      "answer": "Does your mother know - ABBA, 1979<br>Girls just wanna have fun - Cindy Lauper, 1983<br>Smells Like Teen Spirit, 1991",
+      "prompt": "Hvilken rækkefølge?",
+      "asked": false
+    },
+    {
+      "id": "cat-4-100",
+      "categoryId": "cat-4",
+      "categoryName": "Transmogrif",
+      "points": 100,
+      "audioSrc": "/api/audio/cat-4-100.mp3",
+      "answer": "<i>Anne Linet</i><br>Smuk og Dejlig",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-4-200",
+      "categoryId": "cat-4",
+      "categoryName": "Transmogrif",
+      "points": 200,
+      "audioSrc": "/api/audio/cat-4-200.mp3",
+      "answer": "<i>Thomas Helmig</i><br>Det er mig der står herude og banker på",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-4-300",
+      "categoryId": "cat-4",
+      "categoryName": "Transmogrif",
+      "points": 300,
+      "audioSrc": "/api/audio/cat-4-300.mp3",
+      "answer": "<i>Avril Lavigne</i><br>Skater Boy",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-4-400",
+      "categoryId": "cat-4",
+      "categoryName": "Transmogrif",
+      "points": 400,
+      "audioSrc": "/api/audio/cat-4-400.mp3",
+      "answer": "<i>Lex og Klatten</i><br>For Kendt til Det Her Sted",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-4-500",
+      "categoryId": "cat-4",
+      "categoryName": "Transmogrif",
+      "points": 500,
+      "audioSrc": "/api/audio/cat-4-500.mp3",
+      "answer": "<i>De Eneste To</i><br>Jeg har ikke lyst til at dø",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-5-100",
+      "categoryId": "cat-5",
+      "categoryName": "Hits",
+      "points": 100,
+      "audioSrc": "/api/audio/cat-5-100.mp3",
+      "answer": "Old Macdonald had a farm",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-5-200",
+      "categoryId": "cat-5",
+      "categoryName": "Hits",
+      "points": 200,
+      "audioSrc": "/api/audio/cat-5-200.mp3",
+      "answer": "Temaet fra Pippi Langstrømpe",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-5-300",
+      "categoryId": "cat-5",
+      "categoryName": "Hits",
+      "points": 300,
+      "audioSrc": "/api/audio/cat-5-300.mp3",
+      "answer": "Oh when the saints go marching in",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-5-400",
+      "categoryId": "cat-5",
+      "categoryName": "Hits",
+      "points": 400,
+      "audioSrc": "/api/audio/cat-5-400.mp3",
+      "answer": "Love me tender",
+      "prompt": "Hvilken sang er det?",
+      "asked": false
+    },
+    {
+      "id": "cat-5-500",
+      "categoryId": "cat-5",
+      "categoryName": "Hits",
+      "points": 500,
+      "audioSrc": "/api/audio/cat-5-500.mp3",
+      "answer": "<i>Meget laaang liste</i>",
+      "prompt": "Hvilke sange er det?",
+      "asked": false
+    }
+  ],
+  "teams": [
+    {
+      "id": "teamA",
+      "name": "Hold A",
+      "score": 0,
+      "color": "var(--pink)"
+    },
+    {
+      "id": "teamB",
+      "name": "Hold B",
+      "score": 0,
+      "color": "var(--teal)"
+    }
+  ],
+  "activeQuestion": {
+    "questionId": "cat-1-100",
+    "revealDuration": 0.5,
+    "isAnswerRevealed": false,
+    "playbackNonce": 18
+  },
+  "audioStopNonce": 1,
+  "audioControlNonce": 0,
+  "audioControlCommand": null,
+  "isAudioPaused": false,
+  "latestScoreEvent": null,
+  "updatedAt": 1778668166099
+}
