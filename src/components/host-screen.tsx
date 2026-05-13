@@ -66,6 +66,14 @@ export function HostScreen({ initialState }: HostScreenProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-3xl uppercase md:text-5xl">Vaertskontrol</h1>
           <div className="flex items-center gap-2">
+            <a
+              href="/sound"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="quiz-button px-4 py-2"
+            >
+              Sound
+            </a>
             <button
               type="button"
               className="quiz-button bg-[var(--danger)] px-4 py-2"

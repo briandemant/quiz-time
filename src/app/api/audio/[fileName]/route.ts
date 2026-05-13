@@ -32,10 +32,16 @@ export async function GET(
     return NextResponse.json({ error: "Invalid audio file name" }, { status: 400 });
   }
 
-  const filePath = path.join(AUDIO_DIR, fileName);
+  const requestedPath = path.join(AUDIO_DIR, fileName);
+  const resolvedAudioDir = path.resolve(AUDIO_DIR);
+  const resolvedFilePath = path.resolve(requestedPath);
+
+  if (!resolvedFilePath.startsWith(`${resolvedAudioDir}${path.sep}`)) {
+    return NextResponse.json({ error: "Invalid audio file path" }, { status: 400 });
+  }
 
   try {
-    const fileBuffer = await readFile(filePath);
+    const fileBuffer = await readFile(resolvedFilePath);
 
     return new NextResponse(fileBuffer, {
       headers: {
