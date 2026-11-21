@@ -11,6 +11,27 @@ type AudienceScreenProps = {
   initialState: GameState;
 };
 
+/** Spreads flakes unevenly while keeping the server and browser markup identical. */
+function snowVariation(seed: number) {
+  const value = Math.imul(seed ^ (seed >>> 16), 0x45d9f3b);
+  return (Math.imul(value ^ (value >>> 16), 0x45d9f3b) >>> 0) / 0x100000000;
+}
+
+const snowflakes = Array.from({ length: 84 }, (_, index) => {
+  const seed = index * 6 + 1;
+  const duration = 8 + snowVariation(seed + 1) * 15;
+  const size = 2 + snowVariation(seed + 2) * 4;
+  return {
+    left: `${snowVariation(seed) * 100}%`,
+    animationDuration: `${duration}s`,
+    animationDelay: `${-snowVariation(seed + 3) * duration}s`,
+    width: `${size}px`,
+    height: `${size}px`,
+    opacity: 0.2 + snowVariation(seed + 4) * 0.55,
+    "--snow-drift": `${snowVariation(seed + 5) * 100 - 50}px`,
+  } as CSSProperties;
+});
+
 /** Keeps the board and question reveal in sync with the host. */
 export function AudienceScreen({ initialState }: AudienceScreenProps) {
   const { state } = useGameState(initialState);
@@ -42,7 +63,9 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-8">
-      <div aria-hidden="true" className="audience-snow pointer-events-none fixed inset-0 z-10 overflow-hidden" />
+      <div aria-hidden="true" className="audience-snow pointer-events-none fixed inset-0 z-10 overflow-hidden">
+        {snowflakes.map((style, index) => <span key={index} style={style} />)}
+      </div>
       <section className="panel p-4 text-center md:p-5">
         <p aria-hidden="true" className="mb-1 tracking-[0.4em] text-[var(--gold)]">✦ ❄ ✦</p>
         <h1 className="font-display text-4xl uppercase md:text-6xl">Julemusikquiz</h1>
