@@ -33,17 +33,17 @@ const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
 };
 
 const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
-  "cat-1-100": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
-  "cat-1-200": "<i>Rick Ashley</i><br>Never Gonna Give You Up",
-  "cat-1-300": "<i>Survivor</i><br>Eye of the Tiger",
-  "cat-1-400": "<i>AC/DC</i><br>Back in Black", 
-  "cat-1-500": "<i>a-ha</i><br>Take On Me", 
+  "cat-1-100": "<i>Wham!</i><br>Last Christmas",
+  "cat-1-200": "<i>Mariah Carey</i><br>All I Want for Christmas Is You",
+  "cat-1-300": "<i>Brenda Lee</i><br>Rockin’ Around the Christmas Tree",
+  "cat-1-400": "<i>Chris Rea</i><br>Driving Home for Christmas",
+  "cat-1-500": "<i>Shakin’ Stevens</i><br>Merry Christmas Everyone",
 
-  "cat-2-100": "<i>Bee Gees</i><br>Stayin' Alive",
-  "cat-2-200": "<i>Nik & Jay</i><br>Novembervej",
-  "cat-2-300": "<i>Transparent & Glasslike</i><br>Carpark North",
-  "cat-2-400": "<i>Love Will Keep You Warm</i><br>Swan Lee", 
-  "cat-2-500": "<i>Hej Matematik</i><br>Walkman",
+  "cat-2-100": "<i>Bobby Helms</i><br>Jingle Bell Rock",
+  "cat-2-200": "<i>Ariana Grande</i><br>Santa Tell Me",
+  "cat-2-300": "<i>Michael Bublé</i><br>It’s Beginning to Look a Lot Like Christmas",
+  "cat-2-400": "<i>Justin Bieber</i><br>Mistletoe",
+  "cat-2-500": "<i>Kelly Clarkson</i><br>Underneath the Tree",
 
   "cat-4-100": "<i>Anne Linet</i><br>Smuk og Dejlig",
   "cat-4-200": "<i>Thomas Helmig</i><br>Det er mig der står herude og banker på",
@@ -71,29 +71,29 @@ const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
   Record<string, { title: string; release: string }[]>
 > = {
   "cat-3-100": [
-    { title: "Isn't She Lovely - Stevie Wonder", release: "1976" },
-    { title: "Hit Me Baby One More Time - Britney Spears", release: "1999" },
-    { title: "Baby - Justin Bieber", release: "2010" },
+    { title: "White Christmas - Bing Crosby", release: "1942" },
+    { title: "Do They Know It’s Christmas? - Band Aid", release: "1984" },
+    { title: "Snowman - Sia", release: "2017" },
   ],
   "cat-3-200": [
-    { title: "Its Raining Men - Weather Girls", release: "1982" },
-    { title: "Umbrella - Rihanna", release: "2007" },
-    { title: "Thunder - Imagine Dragons", release: "2017" },
+    { title: "Let It Snow! Let It Snow! Let It Snow! - Dean Martin", release: "1959" },
+    { title: "Happy Xmas (War Is Over) - John Lennon & Yoko Ono", release: "1971" },
+    { title: "Merry Christmas - Ed Sheeran & Elton John", release: "2021" },
   ],
   "cat-3-300": [
-    { title: "Midt om natten - Kim Larsen", release: "1983" },
-    { title: "Drunk in the morning - Lukas Graham", release: "2012" },
-    { title: "Tidligt op - Gilli", release: "2016" },
+    { title: "Blue Christmas - Elvis Presley", release: "1957" },
+    { title: "Thank God It’s Christmas - Queen", release: "1984" },
+    { title: "My Only Wish (This Year) - Britney Spears", release: "2000" },
   ],
   "cat-3-400": [
-    { title: "From Paris to Berlin - Infernal", release: "2004" },
-    { title: "Barcelona - George Ezra", release: "2015" },
-    { title: "Amsterdam - Nephew", release: "2018" },
+    { title: "It’s the Most Wonderful Time of the Year - Andy Williams", release: "1963" },
+    { title: "Mary’s Boy Child / Oh My Lord - Boney M.", release: "1978" },
+    { title: "Fairytale of New York - The Pogues feat. Kirsty MacColl", release: "1987" },
   ],
   "cat-3-500": [
-    { title: "Does your mother know - ABBA", release: "1979" },
-    { title: "Girls just wanna have fun - Cindy Lauper", release: "1983" },
-    { title: "Smells Like Teen Spirit", release: "1991" },
+    { title: "Rudolph the Red-Nosed Reindeer - Gene Autry", release: "1949" },
+    { title: "Feliz Navidad - José Feliciano", release: "1970" },
+    { title: "Wonderful Christmastime - Paul McCartney", release: "1979" },
   ],
 };
 

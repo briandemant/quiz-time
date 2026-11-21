@@ -13,7 +13,7 @@
       "categoryName": "Speedrun",
       "points": 100,
       "audioSrc": "/api/audio/sweet.mp3",
-      "answer": "<i>Guns N’ Roses</i><br>Sweet Child O’ Mine",
+      "answer": "<i>Wham!</i><br>Last Christmas",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -23,7 +23,7 @@
       "categoryName": "Speedrun",
       "points": 200,
       "audioSrc": "/api/audio/rick.mp3",
-      "answer": "<i>Rick Ashley</i><br>Never Gonna Give You Up",
+      "answer": "<i>Mariah Carey</i><br>All I Want for Christmas Is You",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -33,7 +33,7 @@
       "categoryName": "Speedrun",
       "points": 300,
       "audioSrc": "/api/audio/eye.mp3",
-      "answer": "<i>Survivor</i><br>Eye of the Tiger",
+      "answer": "<i>Brenda Lee</i><br>Rockin’ Around the Christmas Tree",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -43,7 +43,7 @@
       "categoryName": "Speedrun",
       "points": 400,
       "audioSrc": "/api/audio/black.mp3",
-      "answer": "<i>AC/DC</i><br>Back in Black",
+      "answer": "<i>Chris Rea</i><br>Driving Home for Christmas",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -53,7 +53,7 @@
       "categoryName": "Speedrun",
       "points": 500,
       "audioSrc": "/api/audio/take.mp3",
-      "answer": "<i>a-ha</i><br>Take On Me",
+      "answer": "<i>Shakin’ Stevens</i><br>Merry Christmas Everyone",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -63,7 +63,7 @@
       "categoryName": "Karaoke",
       "points": 100,
       "audioSrc": "/api/audio/alive.mp3",
-      "answer": "<i>Bee Gees</i><br>Stayin' Alive",
+      "answer": "<i>Bobby Helms</i><br>Jingle Bell Rock",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -73,7 +73,7 @@
       "categoryName": "Karaoke",
       "points": 200,
       "audioSrc": "/api/audio/november.mp3",
-      "answer": "<i>Nik & Jay</i><br>Novembervej",
+      "answer": "<i>Ariana Grande</i><br>Santa Tell Me",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -83,7 +83,7 @@
       "categoryName": "Karaoke",
       "points": 300,
       "audioSrc": "/api/audio/trans.mp3",
-      "answer": "<i>Transparent & Glasslike</i><br>Carpark North",
+      "answer": "<i>Michael Bublé</i><br>It’s Beginning to Look a Lot Like Christmas",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -93,7 +93,7 @@
       "categoryName": "Karaoke",
       "points": 400,
       "audioSrc": "/api/audio/love.mp3",
-      "answer": "<i>Love Will Keep You Warm</i><br>Swan Lee",
+      "answer": "<i>Justin Bieber</i><br>Mistletoe",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -103,7 +103,7 @@
       "categoryName": "Karaoke",
       "points": 500,
       "audioSrc": "/api/audio/walkman.mp3",
-      "answer": "<i>Hej Matematik</i><br>Walkman",
+      "answer": "<i>Kelly Clarkson</i><br>Underneath the Tree",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -115,19 +115,19 @@
       "audioSrc": "/api/audio/cat-3-100.mp3",
       "chronologySongs": [
         {
-          "title": "Hit Me Baby One More Time - Britney Spears",
-          "release": "1999"
+          "title": "Do They Know It’s Christmas? - Band Aid",
+          "release": "1984"
         },
         {
-          "title": "Isn't She Lovely - Stevie Wonder",
-          "release": "1976"
+          "title": "Snowman - Sia",
+          "release": "2017"
         },
         {
-          "title": "Baby - Justin Bieber",
-          "release": "2010"
+          "title": "White Christmas - Bing Crosby",
+          "release": "1942"
         }
       ],
-      "answer": "Isn't She Lovely - Stevie Wonder, 1976<br>Hit Me Baby One More Time - Britney Spears, 1999<br>Baby - Justin Bieber, 2010",
+      "answer": "White Christmas - Bing Crosby, 1942<br>Do They Know It’s Christmas? - Band Aid, 1984<br>Snowman - Sia, 2017",
       "prompt": "Hvilken rækkefølge?",
       "asked": false
     },
@@ -139,19 +139,19 @@
       "audioSrc": "/api/audio/cat-3-200.mp3",
       "chronologySongs": [
         {
-          "title": "Umbrella - Rihanna",
-          "release": "2007"
+          "title": "Merry Christmas - Ed Sheeran & Elton John",
+          "release": "2021"
         },
         {
-          "title": "Its Raining Men - Weather Girls",
-          "release": "1982"
+          "title": "Let It Snow! Let It Snow! Let It Snow! - Dean Martin",
+          "release": "1959"
         },
         {
-          "title": "Thunder - Imagine Dragons",
-          "release": "2017"
+          "title": "Happy Xmas (War Is Over) - John Lennon & Yoko Ono",
+          "release": "1971"
         }
       ],
-      "answer": "Its Raining Men - Weather Girls, 1982<br>Umbrella - Rihanna, 2007<br>Thunder - Imagine Dragons, 2017",
+      "answer": "Let It Snow! Let It Snow! Let It Snow! - Dean Martin, 1959<br>Happy Xmas (War Is Over) - John Lennon & Yoko Ono, 1971<br>Merry Christmas - Ed Sheeran & Elton John, 2021",
       "prompt": "Hvilken rækkefølge?",
       "asked": false
     },
@@ -163,19 +163,19 @@
       "audioSrc": "/api/audio/cat-3-300.mp3",
       "chronologySongs": [
         {
-          "title": "Midt om natten - Kim Larsen",
-          "release": "1983"
+          "title": "My Only Wish (This Year) - Britney Spears",
+          "release": "2000"
         },
         {
-          "title": "Tidligt op - Gilli",
-          "release": "2016"
+          "title": "Thank God It’s Christmas - Queen",
+          "release": "1984"
         },
         {
-          "title": "Drunk in the morning - Lukas Graham",
-          "release": "2012"
+          "title": "Blue Christmas - Elvis Presley",
+          "release": "1957"
         }
       ],
-      "answer": "Midt om natten - Kim Larsen, 1983<br>Drunk in the morning - Lukas Graham, 2012<br>Tidligt op - Gilli, 2016",
+      "answer": "Blue Christmas - Elvis Presley, 1957<br>Thank God It’s Christmas - Queen, 1984<br>My Only Wish (This Year) - Britney Spears, 2000",
       "prompt": "Hvilken rækkefølge?",
       "asked": false
     },
@@ -187,19 +187,19 @@
       "audioSrc": "/api/audio/cat-3-400.mp3",
       "chronologySongs": [
         {
-          "title": "From Paris to Berlin - Infernal",
-          "release": "2004"
+          "title": "Fairytale of New York - The Pogues feat. Kirsty MacColl",
+          "release": "1987"
         },
         {
-          "title": "Barcelona - George Ezra",
-          "release": "2015"
+          "title": "Mary’s Boy Child / Oh My Lord - Boney M.",
+          "release": "1978"
         },
         {
-          "title": "Amsterdam - Nephew",
-          "release": "2018"
+          "title": "It’s the Most Wonderful Time of the Year - Andy Williams",
+          "release": "1963"
         }
       ],
-      "answer": "From Paris to Berlin - Infernal, 2004<br>Barcelona - George Ezra, 2015<br>Amsterdam - Nephew, 2018",
+      "answer": "It’s the Most Wonderful Time of the Year - Andy Williams, 1963<br>Mary’s Boy Child / Oh My Lord - Boney M., 1978<br>Fairytale of New York - The Pogues feat. Kirsty MacColl, 1987",
       "prompt": "Hvilken rækkefølge?",
       "asked": false
     },
@@ -211,19 +211,19 @@
       "audioSrc": "/api/audio/cat-3-500.mp3",
       "chronologySongs": [
         {
-          "title": "Smells Like Teen Spirit",
-          "release": "1991"
+          "title": "Feliz Navidad - José Feliciano",
+          "release": "1970"
         },
         {
-          "title": "Does your mother know - ABBA",
+          "title": "Wonderful Christmastime - Paul McCartney",
           "release": "1979"
         },
         {
-          "title": "Girls just wanna have fun - Cindy Lauper",
-          "release": "1983"
+          "title": "Rudolph the Red-Nosed Reindeer - Gene Autry",
+          "release": "1949"
         }
       ],
-      "answer": "Does your mother know - ABBA, 1979<br>Girls just wanna have fun - Cindy Lauper, 1983<br>Smells Like Teen Spirit, 1991",
+      "answer": "Rudolph the Red-Nosed Reindeer - Gene Autry, 1949<br>Feliz Navidad - José Feliciano, 1970<br>Wonderful Christmastime - Paul McCartney, 1979",
       "prompt": "Hvilken rækkefølge?",
       "asked": false
     },
