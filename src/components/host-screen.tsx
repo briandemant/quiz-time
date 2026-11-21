@@ -25,7 +25,7 @@ const TRANSMOGRIF_CLUES: Partial<Record<string, string>> = {
   "cat-4-100": TRANSMOGRIF_100_CLUE,
   "cat-4-200": [
     "It happened one November, way back when,\nThat the first shopping catalogues got the cosy season going.",
-    "It’s Christmas, it’s cool; this is when we have the best time.\nIt’s the Christmas ball in Elf Land, a party for the whole family.\nWith a merry twinkle in their eyes, people pull on their winter clothes\nFor the annual mass migration up and down Strøget.",
+    "It’s Christmas, it’s cool; this is when we have the best time.\nIt’s the Christmas ball in Elf Land, a party for the whole family.\nWith a merry twinkle in their eyes, people pull on their winter clothes\nFor the annual mass migration up and down the street.",
     "People shop and wrap gifts; things get bought and sold.\nSlushy snow, runny noses; it’s bloody freezing.\nIt’s winter; you’d expect a bit of cold and snow.\nBut of course that sort of thing catches the Danish railways by surprise.",
     "“No trouble at all,” they swore. They were absolutely sure.\nBut at the first hint of frost on the tracks, the whole thing grinds to a halt.\nPeople fidget, swear, and check their watches,\nAnd take kicks at poor, limping pigeons.",
     "There’s nothing you can do, and the grumpy bus drivers\nMake it hard to keep up the Christmas cheer.\n“Move the hell back!” the bastard yells hoarsely.\nBut it’s Christmas, it’s cool; this is when we have the best time.",
