@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QuizGrid } from "@/components/quiz-grid";
 import { useGameState } from "@/hooks/use-game-state";
 import { formatRevealDuration } from "@/lib/audio";
@@ -76,10 +76,26 @@ function TeamControl({
   );
 }
 
+/** Renders the host controls and registers the Escape shortcut while a question is open. */
 export function HostScreen({ initialState }: HostScreenProps) {
   const { state, isSaving, sendAction } = useGameState(initialState);
   const activeQuestion = getQuestionById(state, state.activeQuestion?.questionId);
   const clue = activeQuestion ? TRANSMOGRIF_CLUES[activeQuestion.id] : undefined;
+  const hasActiveQuestion = Boolean(activeQuestion);
+
+  useEffect(() => {
+    if (!hasActiveQuestion || isSaving) return;
+
+    /** Uses the same cancel action as Annuller, which saves the change to the shared game. */
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented || event.repeat || event.isComposing) return;
+      event.preventDefault();
+      void sendAction({ type: "cancel-question" });
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [hasActiveQuestion, isSaving, sendAction]);
 
   return (
     <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-6">
@@ -216,9 +232,10 @@ export function HostScreen({ initialState }: HostScreenProps) {
                   type="button"
                   className="quiz-button px-4 py-2"
                   style={{ background: "color-mix(in oklab, var(--ink) 18%, white)" }}
+                  aria-keyshortcuts="Escape"
                   onClick={() => sendAction({ type: "cancel-question" })}
                 >
-                  Annuller
+                  Annuller (Esc)
                 </button>
                 <button
                   type="button"
