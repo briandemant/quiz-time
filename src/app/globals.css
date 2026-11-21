@@ -85,6 +85,28 @@ h4,
   color: var(--gold);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .audience-snow::before,
+  .audience-snow::after {
+    content: "";
+    position: absolute;
+    inset: -180px 0 0 -60px;
+    background: radial-gradient(circle at 14px 30px, #fff4df85 1px, transparent 2px) 0 0 / 60px 90px,
+      radial-gradient(circle at 49px 64px, #fff4df55 1.5px, transparent 2.5px) 0 0 / 60px 180px;
+    animation: audience-snowfall 9s linear infinite;
+  }
+
+  .audience-snow::after {
+    background-position: 27px 48px, 17px 93px;
+    opacity: 0.6;
+    animation-duration: 15s;
+  }
+}
+
+@keyframes audience-snowfall {
+  to { transform: translate(60px, 180px); }
+}
+
 .audience-reveal-overlay {
   background: #07130ee0;
   backdrop-filter: blur(2px);

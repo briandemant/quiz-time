@@ -11,6 +11,7 @@ type AudienceScreenProps = {
   initialState: GameState;
 };
 
+/** Keeps the board and question reveal in sync with the host. */
 export function AudienceScreen({ initialState }: AudienceScreenProps) {
   const { state } = useGameState(initialState);
   const activeQuestion = getQuestionById(state, state.activeQuestion?.questionId);
@@ -41,6 +42,7 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-8">
+      <div aria-hidden="true" className="audience-snow pointer-events-none fixed inset-0 z-10 overflow-hidden" />
       <section className="panel p-4 text-center md:p-5">
         <p aria-hidden="true" className="mb-1 tracking-[0.4em] text-[var(--gold)]">✦ ❄ ✦</p>
         <h1 className="font-display text-4xl uppercase md:text-6xl">Julemusikquiz</h1>
