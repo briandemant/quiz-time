@@ -21,6 +21,17 @@ const TRANSMOGRIF_100_CLUE = [
   "Julemanden kommer til byen",
 ].join("\n");
 
+const TRANSMOGRIF_CLUES: Partial<Record<string, string>> = {
+  "cat-4-100": TRANSMOGRIF_100_CLUE,
+  "cat-4-200": [
+    "It happened one November, way back when,\nThat the first shopping catalogues got the cosy season going.",
+    "It’s Christmas, it’s cool; this is when we have the best time.\nIt’s the Christmas ball in Elf Land, a party for the whole family.\nWith a merry twinkle in their eyes, people pull on their winter clothes\nFor the annual mass migration up and down Strøget.",
+    "People shop and wrap gifts; things get bought and sold.\nSlushy snow, runny noses; it’s bloody freezing.\nIt’s winter; you’d expect a bit of cold and snow.\nBut of course that sort of thing catches the Danish railways by surprise.",
+    "“No trouble at all,” they swore. They were absolutely sure.\nBut at the first hint of frost on the tracks, the whole thing grinds to a halt.\nPeople fidget, swear, and check their watches,\nAnd take kicks at poor, limping pigeons.",
+    "There’s nothing you can do, and the grumpy bus drivers\nMake it hard to keep up the Christmas cheer.\n“Move the hell back!” the bastard yells hoarsely.\nBut it’s Christmas, it’s cool; this is when we have the best time.",
+  ].join("\n\n"),
+};
+
 function TeamControl({
   team,
   onRename,
@@ -68,6 +79,7 @@ function TeamControl({
 export function HostScreen({ initialState }: HostScreenProps) {
   const { state, isSaving, sendAction } = useGameState(initialState);
   const activeQuestion = getQuestionById(state, state.activeQuestion?.questionId);
+  const clue = activeQuestion ? TRANSMOGRIF_CLUES[activeQuestion.id] : undefined;
 
   return (
     <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-6">
@@ -139,10 +151,10 @@ export function HostScreen({ initialState }: HostScreenProps) {
               <p className="mt-2 text-lg font-bold md:text-xl">
                 {activeQuestion.categoryName} - {activeQuestion.points}
               </p>
-              {activeQuestion.id === "cat-4-100" && (
+              {clue && (
                 <div className="mt-4">
                   <p className="font-bold">Ledetråd til værten</p>
-                  <p className="mt-1 whitespace-pre-line">{TRANSMOGRIF_100_CLUE}</p>
+                  <p className="mt-1 whitespace-pre-line">{clue}</p>
                 </div>
               )}
               <div className="mt-4 flex flex-wrap gap-2">
