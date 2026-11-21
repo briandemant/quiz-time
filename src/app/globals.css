@@ -95,12 +95,6 @@ h4,
   animation-iteration-count: infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .audience-snow {
-    display: none;
-  }
-}
-
 @keyframes audience-snowfall {
   to { transform: translate(var(--snow-drift), calc(100dvh + 12px)); }
 }
