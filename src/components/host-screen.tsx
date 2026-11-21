@@ -24,16 +24,21 @@ const TRANSMOGRIF_100_CLUE = [
 const TRANSMOGRIF_CLUES: Partial<Record<string, string>> = {
   "cat-4-100": TRANSMOGRIF_100_CLUE,
   "cat-4-200": [
-    "It happened one November, way back when,\nThat the first shopping catalogues got the cosy season going.",
-    "It’s Christmas, it’s cool; this is when we have the best time.\nIt’s the Christmas ball in Elf Land, a party for the whole family.\nWith a merry twinkle in their eyes, people pull on their winter clothes\nFor the annual mass migration up and down the street.",
-    "People shop and wrap gifts; things get bought and sold.\nSlushy snow, runny noses; it’s bloody freezing.\nIt’s winter; you’d expect a bit of cold and snow.\nBut of course that sort of thing catches the Danish railways by surprise.",
-    "“No trouble at all,” they swore. They were absolutely sure.\nBut at the first hint of frost on the tracks, the whole thing grinds to a halt.\nPeople fidget, swear, and check their watches,\nAnd take kicks at poor, limping pigeons.",
-    "There’s nothing you can do, and the grumpy bus drivers\nMake it hard to keep up the Christmas cheer.\n“Move the hell back!” the bastard yells hoarsely.\nBut it’s Christmas, it’s cool; this is when we have the best time.",
+    "Look, there’s the new Santa Claus.\nI wonder if he’s brought any Christmas pastries.\nHe waves to us from his reindeer sleigh\nAs he flies away.",
+    "Jesus is born on the second floor\nAt the Magasin du Nord department store.\nHe laughs when you press a foot pedal\nAnd says hello to his mother.",
+    "It’s Christmas, and the tree lights up again.\nIt’s Christmas in town and country.\nAnd God’s little angels put on their festive clothes\nIn the blue heavens.\nIt’s Christmas, and the tree lights up again.\nIt’s Christmas in town and country.\nAnd God’s little angels put on their festive clothes\nAnd sing high in the sky.",
   ].join("\n\n"),
   "cat-4-300": [
     "We’re the generation that won’t make each other any promises.\nWe say we believe in love, but we still won’t reach for it.\nWe’ve been beating around the bush for far too long,\nFar too long now, uh-uh.",
     "I know I said I wasn’t ready.",
     "But there’s something about December\nThat somehow reminds me what really matters.\nI’m just young and naïve, but you get older and start to understand.\nTime goes by, hearts beat.\nIt’s as if, in December…",
+  ].join("\n\n"),
+  "cat-4-400": [
+    "It happened one November, way back when,\nThat the first shopping catalogues got the cosy season going.",
+    "It’s Christmas, it’s cool; this is when we have the best time.\nIt’s the Christmas ball in Elf Land, a party for the whole family.\nWith a merry twinkle in their eyes, people pull on their winter clothes\nFor the annual mass migration up and down the street.",
+    "People shop and wrap gifts; things get bought and sold.\nSlushy snow, runny noses; it’s bloody freezing.\nIt’s winter; you’d expect a bit of cold and snow.\nBut of course that sort of thing catches the Danish railways by surprise.",
+    "“No trouble at all,” they swore. They were absolutely sure.\nBut at the first hint of frost on the tracks, the whole thing grinds to a halt.\nPeople fidget, swear, and check their watches,\nAnd take kicks at poor, limping pigeons.",
+    "There’s nothing you can do, and the grumpy bus drivers\nMake it hard to keep up the Christmas cheer.\n“Move the hell back!” the bastard yells hoarsely.\nBut it’s Christmas, it’s cool; this is when we have the best time.",
   ].join("\n\n"),
 };
 

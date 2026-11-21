@@ -243,7 +243,7 @@
       "categoryName": "Transmogrif",
       "points": 200,
       "audioSrc": "/api/audio/cat-4-200.mp3",
-      "answer": "<i>MC Einar</i><br>Jul, det’ cool",
+      "answer": "<i>Shu-bi-dua</i><br>Den Himmelblå",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -263,7 +263,7 @@
       "categoryName": "Transmogrif",
       "points": 400,
       "audioSrc": "/api/audio/cat-4-400.mp3",
-      "answer": "<i>Darlene Love</i><br>Christmas (Baby Please Come Home)",
+      "answer": "<i>MC Einar</i><br>Jul, det’ cool",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },

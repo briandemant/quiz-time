@@ -46,9 +46,9 @@ const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-2-500": "<i>Kelly Clarkson</i><br>Underneath the Tree",
 
   "cat-4-100": "<i>The Jackson 5</i><br>Santa Claus Is Comin’ to Town",
-  "cat-4-200": "<i>MC Einar</i><br>Jul, det’ cool",
+  "cat-4-200": "<i>Shu-bi-dua</i><br>Den Himmelblå",
   "cat-4-300": "<i>Rasmus Seebach</i><br>Der’ noget i december",
-  "cat-4-400": "<i>Darlene Love</i><br>Christmas (Baby Please Come Home)",
+  "cat-4-400": "<i>MC Einar</i><br>Jul, det’ cool",
   "cat-4-500": "<i>Burhan G &amp; Frida Brygmann</i><br>Tinka",
  
   "cat-5-200": "Temaet fra Pippi Langstrømpe",
