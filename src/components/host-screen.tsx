@@ -40,6 +40,12 @@ const TRANSMOGRIF_CLUES: Partial<Record<string, string>> = {
     "“No trouble at all,” they swore. They were absolutely sure.\nBut at the first hint of frost on the tracks, the whole thing grinds to a halt.\nPeople fidget, swear, and check their watches,\nAnd take kicks at poor, limping pigeons.",
     "There’s nothing you can do, and the grumpy bus drivers\nMake it hard to keep up the Christmas cheer.\n“Move the hell back!” the bastard yells hoarsely.\nBut it’s Christmas, it’s cool; this is when we have the best time.",
   ].join("\n\n"),
+  "cat-4-500": [
+    "Four stockings with no feet,\na tomato as red as blood,\nand an old carrot\nyou can get for a dime.",
+    "Pirate Olsen’s black cat,\na little packet of cotton wool,\nand the secret treasure\nyou can get for a dime.",
+    "A pair of blue mittens,\na steak with pepper on it,\nand a piece and a half of ladies’ chewing tobacco\nyou can get for a dime.",
+    "Break a leg, with a chest and some lard,\nseven potatoes in a sack,\nand an inkwell without ink\nyou can get for a dime.",
+  ].join("\n\n"),
 };
 
 function TeamControl({

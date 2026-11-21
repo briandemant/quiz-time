@@ -49,7 +49,7 @@ const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-4-200": "<i>Shu-bi-dua</i><br>Den Himmelblå",
   "cat-4-300": "<i>Rasmus Seebach</i><br>Der’ noget i december",
   "cat-4-400": "<i>MC Einar</i><br>Jul, det’ cool",
-  "cat-4-500": "<i>Burhan G &amp; Frida Brygmann</i><br>Tinka",
+  "cat-4-500": "<i>Jullerup Færgeby</i><br>Fire strømper uden fod",
  
   "cat-5-200": "Temaet fra Pippi Langstrømpe",
   "cat-5-100": "Old Macdonald had a farm",
