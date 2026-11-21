@@ -18,6 +18,7 @@ async function ensureStateFile(): Promise<void> {
   }
 }
 
+/** Reads saved state and writes back any defaults that older saves need. */
 export async function getStoredGameState(): Promise<GameState> {
   await ensureStateFile();
   const rawState = await readFile(stateFilePath, "utf8");
@@ -38,7 +39,8 @@ export async function getStoredGameState(): Promise<GameState> {
   const migratedAudioControlNonce =
     typeof parsedState.audioControlNonce === "number" ? parsedState.audioControlNonce : 0;
   const migratedAudioControlCommand =
-    parsedState.audioControlCommand === "pause" || parsedState.audioControlCommand === "resume"
+    parsedState.audioControlCommand === "pause" || parsedState.audioControlCommand === "resume" ||
+    parsedState.audioControlCommand === "normal" || parsedState.audioControlCommand === "original"
       ? parsedState.audioControlCommand
       : null;
   const migratedIsAudioPaused =

@@ -38,7 +38,7 @@ export type GameState = {
   activeQuestion: ActiveQuestion | null;
   audioStopNonce: number;
   audioControlNonce: number;
-  audioControlCommand: "pause" | "resume" | null;
+  audioControlCommand: "pause" | "resume" | "normal" | "original" | null;
   isAudioPaused: boolean;
   latestScoreEvent: {
     teamId: Team["id"];
@@ -78,6 +78,12 @@ export type HostAction =
     }
   | {
       type: "resume-audio";
+    }
+  | {
+      type: "play-audio-normally";
+    }
+  | {
+      type: "play-original-audio";
     }
   | {
       type: "adjust-score";

@@ -18,6 +18,22 @@ const SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS: Record<number, number> = {
   500: 0.5,
 };
  
+export const KARAOKE_YOUTUBE_VIDEOS: Partial<Record<string, string>> = {
+  "cat-2-100": "7BsPUa56WTU",
+  "cat-2-200": "KPef-TD9Iuk",
+  "cat-2-300": "6MMJU3l1UyI",
+  "cat-2-400": "ht4y5YbmZf0",
+  "cat-2-500": "IuRFu-PtvXw",
+};
+
+export const KARAOKE_ORIGINAL_VIDEOS: Partial<Record<string, string>> = {
+  "cat-2-100": "ZnDmmiiFSUU",
+  "cat-2-200": "nlR0MkrRklg",
+  "cat-2-300": "0bhsXykXxfg",
+  "cat-2-400": "LUjn3RpkcKY",
+  "cat-2-500": "EM2Fnp_qnE8",
+};
+
 const AUDIO_FILE_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-1-100": "sweet.mp3",
   "cat-1-200": "rick.mp3",

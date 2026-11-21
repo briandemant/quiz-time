@@ -2,6 +2,8 @@ import {
   createInitialQuestions,
   CATEGORY_NAMES,
   getDefaultRevealDurationForQuestion,
+  KARAOKE_YOUTUBE_VIDEOS,
+  KARAOKE_ORIGINAL_VIDEOS,
 } from "@/lib/quiz-data";
 import {
   type GameState,
@@ -35,6 +37,7 @@ function updateTeam(
   return teams.map((team) => (team.id === teamId ? updater(team) : team));
 }
 
+/** Converts host actions to shared state so the screens can follow each playback command. */
 export function applyAction(currentState: GameState, action: HostAction): GameState {
   switch (action.type) {
     case "select-question": {
@@ -51,6 +54,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           isAnswerRevealed: false,
           playbackNonce: 0,
         },
+        audioControlCommand: null,
         isAudioPaused: false,
         updatedAt: Date.now(),
       };
@@ -68,6 +72,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           revealDuration: action.revealDuration,
           playbackNonce: currentState.activeQuestion.playbackNonce + 1,
         },
+        audioControlCommand: null,
         isAudioPaused: false,
         updatedAt: Date.now(),
       };
@@ -81,6 +86,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
       return {
         ...currentState,
         audioStopNonce: currentState.audioStopNonce + 1,
+        audioControlCommand: null,
         isAudioPaused: false,
         updatedAt: Date.now(),
       };
@@ -100,15 +106,26 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
       };
     }
 
-    case "resume-audio": {
+    case "resume-audio":
+    case "play-original-audio":
+    case "play-audio-normally": {
       if (!currentState.activeQuestion) {
+        return currentState;
+      }
+      if (action.type === "play-audio-normally" &&
+        !Object.hasOwn(KARAOKE_YOUTUBE_VIDEOS, currentState.activeQuestion.questionId)) {
+        return currentState;
+      }
+      if (action.type === "play-original-audio" &&
+        !Object.hasOwn(KARAOKE_ORIGINAL_VIDEOS, currentState.activeQuestion.questionId)) {
         return currentState;
       }
 
       return {
         ...currentState,
         audioControlNonce: currentState.audioControlNonce + 1,
-        audioControlCommand: "resume",
+        audioControlCommand: action.type === "resume-audio" ? "resume"
+          : action.type === "play-original-audio" ? "original" : "normal",
         isAudioPaused: false,
         updatedAt: Date.now(),
       };
