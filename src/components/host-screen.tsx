@@ -30,6 +30,11 @@ const TRANSMOGRIF_CLUES: Partial<Record<string, string>> = {
     "“No trouble at all,” they swore. They were absolutely sure.\nBut at the first hint of frost on the tracks, the whole thing grinds to a halt.\nPeople fidget, swear, and check their watches,\nAnd take kicks at poor, limping pigeons.",
     "There’s nothing you can do, and the grumpy bus drivers\nMake it hard to keep up the Christmas cheer.\n“Move the hell back!” the bastard yells hoarsely.\nBut it’s Christmas, it’s cool; this is when we have the best time.",
   ].join("\n\n"),
+  "cat-4-300": [
+    "We’re the generation that won’t make each other any promises.\nWe say we believe in love, but we still won’t reach for it.\nWe’ve been beating around the bush for far too long,\nFar too long now, uh-uh.",
+    "I know I said I wasn’t ready.",
+    "But there’s something about December\nThat somehow reminds me what really matters.\nI’m just young and naïve, but you get older and start to understand.\nTime goes by, hearts beat.\nIt’s as if, in December…",
+  ].join("\n\n"),
 };
 
 function TeamControl({
