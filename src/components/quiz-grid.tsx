@@ -9,16 +9,10 @@ type QuizGridProps = {
 export function QuizGrid({ state, onPickQuestion }: QuizGridProps) {
   return (
     <div className="grid grid-cols-5 gap-2 md:gap-3">
-      {state.categories.map((category, categoryIndex) => (
+      {state.categories.map((category) => (
         <div
           key={category}
-          className="panel flex min-h-24 items-center justify-center px-2 py-3 text-center text-2xl font-bold uppercase leading-tight md:min-h-28 md:px-3 md:py-4 md:text-4xl"
-          style={{
-            background:
-              categoryIndex % 2 === 0
-                ? "color-mix(in oklab, var(--blue) 18%, white)"
-                : "color-mix(in oklab, var(--orange) 22%, white)",
-          }}
+          className="panel quiz-category font-display flex min-h-24 items-center justify-center px-1 py-3 text-center text-sm font-bold uppercase leading-tight sm:text-xl md:min-h-28 md:px-3 md:py-4 md:text-2xl lg:text-3xl"
         >
           <span>{category}</span>
         </div>
@@ -42,8 +36,8 @@ export function QuizGrid({ state, onPickQuestion }: QuizGridProps) {
               type="button"
               disabled={isDisabled || !onPickQuestion}
               onClick={() => onPickQuestion?.(question.id)}
-              className={`quiz-button min-h-20 text-2xl font-black md:min-h-24 md:text-4xl ${
-                isDisabled ? "cursor-not-allowed opacity-35" : ""
+              className={`quiz-button quiz-tile min-h-20 text-2xl font-black md:min-h-24 md:text-4xl ${
+                isDisabled ? "cursor-not-allowed opacity-60" : ""
               }`}
             >
               {question.asked ? "X" : points}

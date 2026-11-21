@@ -62,14 +62,14 @@ function TeamControl({
   return (
     <div
       className="panel p-4"
-      style={{ background: `color-mix(in oklab, ${team.color} 25%, white)` }}
+      style={{ background: `color-mix(in oklab, ${team.color} 50%, var(--panel))` }}
     >
       <label className="text-sm font-bold uppercase">Holdnavn</label>
       <div className="mt-2 flex gap-2">
         <input
           value={nameInput}
           onChange={(event) => setNameInput(event.target.value)}
-          className="w-full rounded-lg border-2 border-[var(--ink)] bg-white px-3 py-2 font-semibold"
+          className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--bg-base)] px-3 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-[var(--gold)]"
         />
         <button
           type="button"
@@ -117,7 +117,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
     <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-6">
       <section className="panel p-4 md:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-display text-3xl uppercase md:text-5xl">Vaertskontrol</h1>
+          <h1 className="font-display text-3xl uppercase md:text-5xl">Værtskontrol</h1>
           <div className="flex items-center gap-2">
             <a
               href="/sound"
@@ -137,7 +137,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
             <span className="text-sm font-semibold uppercase">{isSaving ? "Gemmer..." : "Synkroniseret"}</span>
             <button
               type="button"
-              className="quiz-button bg-[var(--orange)] px-4 py-2"
+              className="quiz-button bg-[var(--bronze)] px-4 py-2"
               onClick={() => {
                 const confirmed = window.confirm(
                   "Er du sikker på, at du vil nulstille spillet?",
@@ -163,7 +163,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
         />
 
         {activeQuestion && (
-          <div className="absolute inset-0 z-30 flex items-center justify-center rounded-2xl bg-[color:color-mix(in_oklab,var(--ink)_52%,transparent)] p-4 backdrop-blur-[2px] md:p-6">
+          <div className="absolute inset-0 z-30 flex items-center justify-center rounded-2xl bg-[color:color-mix(in_oklab,var(--shadow)_72%,transparent)] p-4 backdrop-blur-[2px] md:p-6">
             <div className="panel w-full max-w-4xl p-5 text-center md:p-8">
               <p className="font-display text-3xl uppercase md:text-5xl">Fasit</p>
               <div
@@ -257,16 +257,14 @@ export function HostScreen({ initialState }: HostScreenProps) {
                 </button>
                 <button
                   type="button"
-                  className="quiz-button px-4 py-2"
-                  style={{ background: "#34c759" }}
+                  className="quiz-button bg-[var(--evergreen)] px-4 py-2"
                   onClick={() => sendAction({ type: "reveal-answer" })}
                 >
                   Vis svar
                 </button>
                 <button
                   type="button"
-                  className="quiz-button px-4 py-2"
-                  style={{ background: "color-mix(in oklab, var(--ink) 18%, white)" }}
+                  className="quiz-button bg-[var(--panel)] px-4 py-2"
                   aria-keyshortcuts="Escape"
                   onClick={() => sendAction({ type: "cancel-question" })}
                 >
@@ -274,8 +272,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
                 </button>
                 <button
                   type="button"
-                  className="quiz-button px-4 py-2"
-                  style={{ background: "color-mix(in oklab, var(--orange) 40%, white)" }}
+                  className="quiz-button bg-[var(--bronze)] px-4 py-2"
                   onClick={() => sendAction({ type: "close-question" })}
                 >
                   Fail (0 point)
@@ -285,7 +282,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
                     key={`winner-${team.id}`}
                     type="button"
                     className="quiz-button px-4 py-2"
-                    style={{ background: `color-mix(in oklab, ${team.color} 65%, white)` }}
+                    style={{ background: `color-mix(in oklab, ${team.color} 70%, var(--panel))` }}
                     onClick={() =>
                       sendAction({
                         type: "award-question",

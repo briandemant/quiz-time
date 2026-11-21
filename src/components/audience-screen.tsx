@@ -42,7 +42,8 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
   return (
     <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-8">
       <section className="panel p-4 text-center md:p-5">
-        <h1 className="font-display text-4xl uppercase md:text-6xl">Musikquiz-aften</h1>
+        <p aria-hidden="true" className="mb-1 tracking-[0.4em] text-[var(--gold)]">✦ ❄ ✦</p>
+        <h1 className="font-display text-4xl uppercase md:text-6xl">Julemusikquiz</h1>
       </section>
 
       <section className="relative">

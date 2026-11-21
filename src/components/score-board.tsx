@@ -20,7 +20,7 @@ export function ScoreBoard({
           <div
             key={team.id}
             className={`panel relative overflow-hidden p-4 md:p-5 ${isHighlighted ? "score-highlight" : ""}`}
-            style={{ background: `color-mix(in oklab, ${team.color} 30%, white)` }}
+            style={{ background: `color-mix(in oklab, ${team.color} 50%, var(--panel))` }}
           >
             {isHighlighted && (
               <>

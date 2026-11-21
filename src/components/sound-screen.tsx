@@ -53,7 +53,7 @@ export function SoundScreen({ initialState }: SoundScreenProps) {
           </button>
           <button
             type="button"
-            className="quiz-button bg-white px-4 py-2"
+            className="quiz-button bg-[var(--panel)] px-4 py-2"
             onClick={() => {
               setAudioEnabled(false);
               setYouTubeMuted(true);
