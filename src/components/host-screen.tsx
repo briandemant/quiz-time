@@ -12,6 +12,15 @@ type HostScreenProps = {
   initialState: GameState;
 };
 
+const TRANSMOGRIF_100_CLUE = [
+  "Du må hellere passe på (Pas på), du må hellere lade være med at græde (Woohoo)",
+  "Du må hellere lade være med at surmule, jeg skal fortælle dig hvorfor",
+  "",
+  "Julemanden kommer til byen",
+  "Julemanden kommer til byen",
+  "Julemanden kommer til byen",
+].join("\n");
+
 function TeamControl({
   team,
   onRename,
@@ -130,6 +139,12 @@ export function HostScreen({ initialState }: HostScreenProps) {
               <p className="mt-2 text-lg font-bold md:text-xl">
                 {activeQuestion.categoryName} - {activeQuestion.points}
               </p>
+              {activeQuestion.id === "cat-4-100" && (
+                <div className="mt-4">
+                  <p className="font-bold">Ledetråd til værten</p>
+                  <p className="mt-1 whitespace-pre-line">{TRANSMOGRIF_100_CLUE}</p>
+                </div>
+              )}
               <div className="mt-4 flex flex-wrap gap-2">
                 {activeQuestion.categoryId === "cat-1" && (
                   <>
