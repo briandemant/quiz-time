@@ -19,10 +19,9 @@ mkdir -p ".data/audio"
 
 # Use the installed dependencies without creating a pnpm lockfile.
 export pnpm_config_verify_deps_before_run=false
-pnpm run build
 
-echo "Starting server in foreground on http://localhost:3000"
+echo "Starting development server on http://localhost:3000 (reloads on code changes)"
 echo "Press Ctrl-C to stop."
 echo "Put sound files in: $SCRIPT_DIR/.data/audio"
 
-exec pnpm run start --port 3000
+exec pnpm run dev --port 3000
