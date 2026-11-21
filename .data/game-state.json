@@ -119,12 +119,12 @@
           "release": "1999"
         },
         {
-          "title": "Baby - Justin Bieber",
-          "release": "2010"
-        },
-        {
           "title": "Isn't She Lovely - Stevie Wonder",
           "release": "1976"
+        },
+        {
+          "title": "Baby - Justin Bieber",
+          "release": "2010"
         }
       ],
       "answer": "Isn't She Lovely - Stevie Wonder, 1976<br>Hit Me Baby One More Time - Britney Spears, 1999<br>Baby - Justin Bieber, 2010",
@@ -139,12 +139,12 @@
       "audioSrc": "/api/audio/cat-3-200.mp3",
       "chronologySongs": [
         {
-          "title": "Its Raining Men - Weather Girls",
-          "release": "1982"
-        },
-        {
           "title": "Umbrella - Rihanna",
           "release": "2007"
+        },
+        {
+          "title": "Its Raining Men - Weather Girls",
+          "release": "1982"
         },
         {
           "title": "Thunder - Imagine Dragons",
@@ -211,12 +211,12 @@
       "audioSrc": "/api/audio/cat-3-500.mp3",
       "chronologySongs": [
         {
-          "title": "Does your mother know - ABBA",
-          "release": "1979"
-        },
-        {
           "title": "Smells Like Teen Spirit",
           "release": "1991"
+        },
+        {
+          "title": "Does your mother know - ABBA",
+          "release": "1979"
         },
         {
           "title": "Girls just wanna have fun - Cindy Lauper",
@@ -342,16 +342,11 @@
       "color": "var(--teal)"
     }
   ],
-  "activeQuestion": {
-    "questionId": "cat-1-100",
-    "revealDuration": 0.5,
-    "isAnswerRevealed": false,
-    "playbackNonce": 18
-  },
-  "audioStopNonce": 1,
+  "activeQuestion": null,
+  "audioStopNonce": 0,
   "audioControlNonce": 0,
   "audioControlCommand": null,
   "isAudioPaused": false,
   "latestScoreEvent": null,
-  "updatedAt": 1778668166099
+  "updatedAt": 1795265953427
 }
