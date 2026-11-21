@@ -45,11 +45,11 @@ const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-2-400": "<i>Justin Bieber</i><br>Mistletoe",
   "cat-2-500": "<i>Kelly Clarkson</i><br>Underneath the Tree",
 
-  "cat-4-100": "<i>Anne Linet</i><br>Smuk og Dejlig",
-  "cat-4-200": "<i>Thomas Helmig</i><br>Det er mig der står herude og banker på",
-  "cat-4-300": "<i>Avril Lavigne</i><br>Skater Boy",
-  "cat-4-400": "<i>Lex og Klatten</i><br>For Kendt til Det Her Sted", 
-  "cat-4-500": "<i>De Eneste To</i><br>Jeg har ikke lyst til at dø", 
+  "cat-4-100": "<i>The Jackson 5</i><br>Santa Claus Is Comin’ to Town",
+  "cat-4-200": "<i>MC Einar</i><br>Jul, det’ cool",
+  "cat-4-300": "<i>Rasmus Seebach</i><br>Der’ noget i december",
+  "cat-4-400": "<i>Darlene Love</i><br>Christmas (Baby Please Come Home)",
+  "cat-4-500": "<i>Burhan G &amp; Frida Brygmann</i><br>Tinka",
  
   "cat-5-200": "Temaet fra Pippi Langstrømpe",
   "cat-5-100": "Old Macdonald had a farm",

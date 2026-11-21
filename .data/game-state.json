@@ -233,7 +233,7 @@
       "categoryName": "Transmogrif",
       "points": 100,
       "audioSrc": "/api/audio/cat-4-100.mp3",
-      "answer": "<i>Anne Linet</i><br>Smuk og Dejlig",
+      "answer": "<i>The Jackson 5</i><br>Santa Claus Is Comin’ to Town",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -243,7 +243,7 @@
       "categoryName": "Transmogrif",
       "points": 200,
       "audioSrc": "/api/audio/cat-4-200.mp3",
-      "answer": "<i>Thomas Helmig</i><br>Det er mig der står herude og banker på",
+      "answer": "<i>MC Einar</i><br>Jul, det’ cool",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -253,7 +253,7 @@
       "categoryName": "Transmogrif",
       "points": 300,
       "audioSrc": "/api/audio/cat-4-300.mp3",
-      "answer": "<i>Avril Lavigne</i><br>Skater Boy",
+      "answer": "<i>Rasmus Seebach</i><br>Der’ noget i december",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -263,7 +263,7 @@
       "categoryName": "Transmogrif",
       "points": 400,
       "audioSrc": "/api/audio/cat-4-400.mp3",
-      "answer": "<i>Lex og Klatten</i><br>For Kendt til Det Her Sted",
+      "answer": "<i>Darlene Love</i><br>Christmas (Baby Please Come Home)",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
@@ -273,7 +273,7 @@
       "categoryName": "Transmogrif",
       "points": 500,
       "audioSrc": "/api/audio/cat-4-500.mp3",
-      "answer": "<i>De Eneste To</i><br>Jeg har ikke lyst til at dø",
+      "answer": "<i>Burhan G &amp; Frida Brygmann</i><br>Tinka",
       "prompt": "Hvilken sang er det?",
       "asked": false
     },
