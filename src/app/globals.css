@@ -100,10 +100,13 @@ h4,
 }
 
 .audience-reveal-overlay {
-  background: #07130ee0;
-  backdrop-filter: blur(2px);
   transform-origin: var(--origin-x, 50%) var(--origin-y, 50%);
   animation: reveal-from-tile 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.audience-question-backdrop {
+  background: #07130ee0;
+  backdrop-filter: blur(2px);
 }
 
 .audience-question-modal {

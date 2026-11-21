@@ -60,10 +60,17 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
   const totalGridRows = POINT_VALUES.length + 1;
   const activeGridRow = levelIndex >= 0 ? levelIndex + 1 : Math.floor(totalGridRows / 2);
   const overlayOriginY = ((activeGridRow + 0.5) / totalGridRows) * 100;
+  const overlayOrigin = {
+    "--origin-x": `${overlayOriginX}%`,
+    "--origin-y": `${overlayOriginY}%`,
+  } as CSSProperties;
 
   return (
     <main className="mx-auto flex w-full max-w-[1690px] flex-1 flex-col gap-5 p-4 md:gap-6 md:p-8">
-      <div aria-hidden="true" className="audience-snow pointer-events-none fixed inset-0 z-10 overflow-hidden">
+      {activeQuestion && (
+        <div aria-hidden="true" className="audience-reveal-overlay audience-question-backdrop fixed inset-0 z-[110]" style={overlayOrigin} />
+      )}
+      <div aria-hidden="true" className="audience-snow pointer-events-none fixed inset-0 z-[115] overflow-hidden">
         {snowflakes.map((style, index) => <span key={index} style={style} />)}
       </div>
       <section className="panel p-4 text-center md:p-5">
@@ -78,12 +85,7 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
       {activeQuestion && (
         <div
           className="audience-reveal-overlay fixed inset-0 z-[120] flex items-center justify-center p-4 md:p-8"
-          style={
-            {
-              "--origin-x": `${overlayOriginX}%`,
-              "--origin-y": `${overlayOriginY}%`,
-            } as CSSProperties
-          }
+          style={overlayOrigin}
         >
           <div className="audience-question-modal panel w-full max-w-4xl p-5 text-center text-[var(--ink)] md:p-10">
             <p className="font-display text-3xl uppercase md:text-6xl">Spiller nu</p>
