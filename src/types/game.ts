@@ -7,7 +7,7 @@ export type QuizQuestion = {
   categoryId: string;
   categoryName: string;
   points: (typeof POINT_VALUES)[number];
-  audioSrc: string;
+  audioSrc?: string;
   answer: string;
   prompt?: string;
   chronologySongs?: {

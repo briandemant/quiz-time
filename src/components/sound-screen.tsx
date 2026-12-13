@@ -71,9 +71,11 @@ export function SoundScreen({ initialState }: SoundScreenProps) {
             <p className="text-lg font-black md:text-2xl">
               {activeQuestion.categoryName} - {activeQuestion.points}
             </p>
-            <p className="text-base font-semibold md:text-lg">
-              Aktiv kliplaengde: {formatRevealDuration(state.activeQuestion?.revealDuration)}
-            </p>
+            {activeQuestion.audioSrc && (
+              <p className="text-base font-semibold md:text-lg">
+                Aktiv kliplaengde: {formatRevealDuration(state.activeQuestion?.revealDuration)}
+              </p>
+            )}
           </div>
         ) : (
           <p className="mt-4 text-lg font-semibold md:text-2xl">

@@ -243,18 +243,20 @@ export function HostScreen({ initialState }: HostScreenProps) {
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  className="quiz-button bg-[var(--teal)] px-4 py-2"
-                  onClick={() =>
-                    sendAction({
-                      type: "set-reveal-duration",
-                      revealDuration: "full",
-                    })
-                  }
-                >
-                  Afspil for evigt
-                </button>
+                {activeQuestion.audioSrc && (
+                  <button
+                    type="button"
+                    className="quiz-button bg-[var(--teal)] px-4 py-2"
+                    onClick={() =>
+                      sendAction({
+                        type: "set-reveal-duration",
+                        revealDuration: "full",
+                      })
+                    }
+                  >
+                    Afspil for evigt
+                  </button>
+                )}
                 <button
                   type="button"
                   className="quiz-button bg-[var(--evergreen)] px-4 py-2"
@@ -294,9 +296,11 @@ export function HostScreen({ initialState }: HostScreenProps) {
                   </button>
                 ))}
               </div>
-              <p className="mt-4 text-base font-semibold">
-                Aktivt klip: {formatRevealDuration(state.activeQuestion?.revealDuration)}
-              </p>
+              {activeQuestion.audioSrc && (
+                <p className="mt-4 text-base font-semibold">
+                  Aktivt klip: {formatRevealDuration(state.activeQuestion?.revealDuration)}
+                </p>
+              )}
               {state.activeQuestion?.isAnswerRevealed && (
                 <div
                   className="mt-2 text-lg font-black"

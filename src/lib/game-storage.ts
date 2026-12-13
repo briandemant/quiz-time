@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { applyAction, createInitialState } from "@/lib/game-store";
-import { getAudioSrcForQuestionId } from "@/lib/quiz-data";
+import { getAudioSrcForQuestionId, getPromptForQuestionId, XYLOPHONE_SONGS } from "@/lib/quiz-data";
 import type { GameState, HostAction } from "@/types/game";
 
 const dataDir = path.join(process.cwd(), ".data");
@@ -26,9 +26,12 @@ export async function getStoredGameState(): Promise<GameState> {
 
   const migratedQuestions = parsedState.questions.map((question) => {
     const expectedAudioSrc = getAudioSrcForQuestionId(question.id);
-    return question.audioSrc === expectedAudioSrc
+    const xylophoneSong = XYLOPHONE_SONGS[question.id];
+    const answer = xylophoneSong?.title ?? question.answer;
+    const prompt = xylophoneSong ? getPromptForQuestionId(question.id) : question.prompt;
+    return question.audioSrc === expectedAudioSrc && question.answer === answer && question.prompt === prompt
       ? question
-      : { ...question, audioSrc: expectedAudioSrc };
+      : { ...question, audioSrc: expectedAudioSrc, answer, prompt };
   });
 
   const hasMigrationChanges = migratedQuestions.some(

@@ -66,12 +66,14 @@ const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-4-300": "<i>Rasmus Seebach</i><br>Der’ noget i december",
   "cat-4-400": "<i>MC Einar</i><br>Jul, det’ cool",
   "cat-4-500": "<i>Jullerup Færgeby</i><br>Fire strømper uden fod",
- 
-  "cat-5-200": "Temaet fra Pippi Langstrømpe",
-  "cat-5-100": "Old Macdonald had a farm",
-  "cat-5-300": "Oh when the saints go marching in",
-  "cat-5-400": "Love me tender", 
-  "cat-5-500": "<i>Meget laaang liste</i>",
+};
+
+export const XYLOPHONE_SONGS: Partial<Record<string, { title: string; notes: string }>> = {
+  "cat-5-100": { title: "Højt fra træets grønne top", notes: "|egfdeCg|agecde|" },
+  "cat-5-200": { title: "Bjælleklang", notes: "|cagfc|ccagfd|" },
+  "cat-5-300": { title: "Jeg så julemanden kysse mor", notes: "|cdegaC|bge|" },
+  "cat-5-400": { title: "Glade jul", notes: "|gage|gage|" },
+  "cat-5-500": { title: "Et barn er født i Bethelem", notes: "|cfcfg|aXagf|" },
 };
 
 const PROMPT_BY_QUESTION_ID: Partial<Record<string, string>> = {
@@ -80,7 +82,6 @@ const PROMPT_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-3-300": "Hvilken rækkefølge?",
   "cat-3-400": "Hvilken rækkefølge?",
   "cat-3-500": "Hvilken rækkefølge?",
-  "cat-5-500": "Hvilke sange er det?",
 };
 
 const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
@@ -151,7 +152,10 @@ function getChronologyAnswer(questionId: string): string | null {
     .join("<br>");
 }
 
-export function getAudioSrcForQuestionId(questionId: string): string {
+/** Returns the clip URL for questions that can use recorded audio. */
+export function getAudioSrcForQuestionId(questionId: string): string | undefined {
+  if (XYLOPHONE_SONGS[questionId]) return undefined;
+
   return `/api/audio/${AUDIO_FILE_BY_QUESTION_ID[questionId] ?? `${questionId}.mp3`}`;
 }
 
@@ -208,6 +212,7 @@ export function createInitialQuestions(): QuizQuestion[] {
           ? shuffleSongs(CHRONOLOGY_SONGS_BY_QUESTION_ID[questionId])
           : undefined,
         answer:
+          XYLOPHONE_SONGS[questionId]?.title ??
           getChronologyAnswer(questionId) ??
           ANSWER_BY_QUESTION_ID[questionId] ??
           `${categoryName}: ${defaultAnswers[pointIndex]}`,

@@ -2,7 +2,9 @@
 
 import { QuizGrid } from "@/components/quiz-grid";
 import { ScoreBoard } from "@/components/score-board";
+import { XylophoneClue } from "@/components/xylophone-clue";
 import { useGameState } from "@/hooks/use-game-state";
+import { XYLOPHONE_SONGS } from "@/lib/quiz-data";
 import { getQuestionById } from "@/lib/selectors";
 import { POINT_VALUES, type GameState, type Team } from "@/types/game";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -36,6 +38,7 @@ const snowflakes = Array.from({ length: 84 }, (_, index) => {
 export function AudienceScreen({ initialState }: AudienceScreenProps) {
   const { state } = useGameState(initialState);
   const activeQuestion = getQuestionById(state, state.activeQuestion?.questionId);
+  const xylophoneSong = activeQuestion && XYLOPHONE_SONGS[activeQuestion.id];
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -107,6 +110,8 @@ export function AudienceScreen({ initialState }: AudienceScreenProps) {
                 className="mt-5 text-3xl font-black md:text-5xl"
                 dangerouslySetInnerHTML={{ __html: activeQuestion.answer }}
               />
+            ) : xylophoneSong ? (
+              <XylophoneClue notes={xylophoneSong.notes} />
             ) : (
               <p className="mt-5 text-xl font-black md:text-3xl">
                 {activeQuestion.prompt ?? "Hvilken sang er det?"}

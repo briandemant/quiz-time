@@ -114,6 +114,45 @@ h4,
   border-color: var(--gold);
 }
 
+.xylophone-clue,
+.xylophone-bar {
+  display: flex;
+  gap: clamp(3px, 0.65vw, 8px);
+}
+
+.xylophone-clue {
+  container-type: inline-size;
+  justify-content: center;
+  gap: clamp(12px, 2.4vw, 28px);
+  margin-top: 1.25rem;
+}
+
+.xylophone-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: min(5.8cqw, 48px);
+  aspect-ratio: 1 / 2.5;
+  padding-block: clamp(4px, 1.2vw, 12px);
+  border: 1px solid #fff4df66;
+  border-radius: clamp(3px, 0.7vw, 9px);
+  box-shadow: inset 0 -3px #0003, 0 2px 4px #0005;
+}
+
+.xylophone-key-unplayable {
+  border-color: #fff4dfaa;
+}
+
+.xylophone-key:not(.xylophone-key-unplayable)::before,
+.xylophone-key:not(.xylophone-key-unplayable)::after {
+  content: "";
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3f3f3, #929292 75%);
+}
+
 @keyframes reveal-from-tile {
   from {
     transform: scale(0.08);
