@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { QuizGrid } from "@/components/quiz-grid";
 import { useGameState } from "@/hooks/use-game-state";
 import { formatRevealDuration } from "@/lib/audio";
-import { getKaraokeOriginalAudioSrc, getSpeedrunClipDurationsForPoints } from "@/lib/quiz-data";
+import { getSpeedrunClipDurationsForPoints } from "@/lib/quiz-data";
 import { getQuestionById } from "@/lib/selectors";
 import { type GameState, type Team } from "@/types/game";
 
@@ -98,6 +98,8 @@ export function HostScreen({ initialState }: HostScreenProps) {
   const activeQuestion = getQuestionById(state, state.activeQuestion?.questionId);
   const clue = activeQuestion ? TRANSMOGRIF_CLUES[activeQuestion.id] : undefined;
   const hasActiveQuestion = Boolean(activeQuestion);
+  const karaoke = activeQuestion?.categoryId === "cat-2";
+  const audioStarted = state.activeQuestion?.audioStarted ?? Boolean(state.activeQuestion?.playbackNonce);
 
   useEffect(() => {
     if (!hasActiveQuestion || isSaving) return;
@@ -210,21 +212,20 @@ export function HostScreen({ initialState }: HostScreenProps) {
                   </>
                 )}
 
-                {activeQuestion.categoryId === "cat-2" && (
+                {karaoke && (
                   <button
                     type="button"
                     className="quiz-button bg-[var(--teal)] px-4 py-2"
-                    onClick={() =>
-                      sendAction({
-                        type: state.isAudioPaused ? "resume-audio" : "pause-audio",
-                      })
-                    }
+                    disabled={isSaving}
+                    onClick={() => sendAction(audioStarted
+                      ? { type: state.isAudioPaused ? "resume-audio" : "pause-audio" }
+                      : { type: "set-reveal-duration", revealDuration: "full" })}
                   >
-                    {state.isAudioPaused ? "Genoptag" : "Pause"}
+                    {!audioStarted ? "Play" : state.isAudioPaused ? "Genoptag" : "Pause"}
                   </button>
                 )}
 
-                {getKaraokeOriginalAudioSrc(activeQuestion.id) && (
+                {karaoke && (
                   <button
                     type="button"
                     className="quiz-button bg-[var(--teal)] px-4 py-2"
@@ -233,17 +234,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
                     Afspil normalt
                   </button>
                 )}
-                {getKaraokeOriginalAudioSrc(activeQuestion.id) && (
-                  <button
-                    type="button"
-                    className="quiz-button bg-[var(--teal)] px-4 py-2"
-                    onClick={() => sendAction({ type: "play-original-audio" })}
-                  >
-                    Afspil original
-                  </button>
-                )}
-
-                {activeQuestion.audioSrc && (
+                {activeQuestion.audioSrc && !karaoke && (
                   <button
                     type="button"
                     className="quiz-button bg-[var(--teal)] px-4 py-2"

@@ -29,6 +29,7 @@ export type ActiveQuestion = {
   revealDuration: RevealDuration;
   isAnswerRevealed: boolean;
   playbackNonce: number;
+  audioStarted?: boolean;
 };
 
 export type GameState = {

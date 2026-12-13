@@ -52,6 +52,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           revealDuration: getDefaultRevealDurationForQuestion(question.categoryId, question.points),
           isAnswerRevealed: false,
           playbackNonce: 0,
+          audioStarted: false,
         },
         audioControlCommand: null,
         isAudioPaused: false,
@@ -70,6 +71,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           ...currentState.activeQuestion,
           revealDuration: action.revealDuration,
           playbackNonce: currentState.activeQuestion.playbackNonce + 1,
+          audioStarted: true,
         },
         audioControlCommand: null,
         isAudioPaused: false,
@@ -84,6 +86,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
 
       return {
         ...currentState,
+        activeQuestion: { ...currentState.activeQuestion, audioStarted: false },
         audioStopNonce: currentState.audioStopNonce + 1,
         audioControlCommand: null,
         isAudioPaused: false,
@@ -118,6 +121,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
 
       return {
         ...currentState,
+        activeQuestion: { ...currentState.activeQuestion, audioStarted: true },
         audioControlNonce: currentState.audioControlNonce + 1,
         audioControlCommand: action.type === "resume-audio" ? "resume"
           : action.type === "play-original-audio" ? "original" : "normal",
@@ -136,7 +140,9 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
         activeQuestion: {
           ...currentState.activeQuestion,
           isAnswerRevealed: true,
+          audioStarted: true,
         },
+        audioControlCommand: null,
         isAudioPaused: false,
         updatedAt: Date.now(),
       };

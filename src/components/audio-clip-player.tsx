@@ -41,7 +41,6 @@ export function AudioClipPlayer({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const timer = useRef<number>(undefined);
   const playingClip = useRef(false);
-  const clipLimit = useRef<number | null>(null);
   const [error, setError] = useState<string>();
   const previous = useRef({
     questionId,
@@ -65,7 +64,7 @@ export function AudioClipPlayer({
 
     stop();
     setError(undefined);
-    clipLimit.current = getClipLength(duration);
+    const clipLimit = getClipLength(duration);
     if (audio.getAttribute("src") !== file) audio.src = file;
     else if (audio.error) audio.load();
     audio.currentTime = 0;
@@ -73,7 +72,7 @@ export function AudioClipPlayer({
     playingClip.current = true;
     play(audio);
 
-    if (clipLimit.current === null && !settings) return;
+    if (clipLimit === null && !settings) return;
 
     let listened = 0;
     let previousPosition = 0;
@@ -83,7 +82,7 @@ export function AudioClipPlayer({
       const position = audio.currentTime;
       listened += Math.max(0, position - previousPosition) / audio.playbackRate;
       previousPosition = position;
-      if (clipLimit.current !== null && listened >= clipLimit.current) {
+      if (clipLimit !== null && listened >= clipLimit) {
         stop();
         return;
       }
@@ -122,30 +121,26 @@ export function AudioClipPlayer({
     }
     if (!audio || !src || !enabled) return;
 
-    if (command === "original" && originalSrc) {
+    if (justRevealed || command === "normal") {
+      window.clearInterval(timer.current);
+      audio.playbackRate = 1;
+      if (audio.ended && justRevealed) return;
+      const file = justRevealed && audio.getAttribute("src") === originalSrc ? originalSrc : src;
+      if (audio.error || audio.ended || audio.getAttribute("src") !== file) {
+        start(file, "full");
+      } else {
+        playingClip.current = true;
+        if (audio.paused && !hostPaused) play(audio);
+      }
+    } else if (command === "original" && originalSrc) {
       start(originalSrc, "full");
     } else if (playbackNonce && (questionChanged || playbackNonce !== last.playbackNonce) && revealDuration) {
-      start(src, justRevealed ? "full" : revealDuration, karaoke);
-    } else if (justRevealed) {
-      clipLimit.current = null;
-      if (!audio.ended && audio.paused) {
-        if (audio.currentTime === 0) {
-          start(audio.getAttribute("src") === originalSrc ? originalSrc : src, "full");
-        } else {
-          playingClip.current = true;
-          play(audio);
-        }
-      }
+      start(src, revealDuration, karaoke);
     }
 
     if (playingClip.current) {
       if (hostPaused) audio.pause();
       if (command === "resume") play(audio);
-      if (command === "normal" && audio.getAttribute("src") === src) {
-        window.clearInterval(timer.current);
-        audio.playbackRate = 1;
-        play(audio);
-      }
     }
   });
 
