@@ -16,7 +16,7 @@ type SoundScreenProps = {
 const LAST_CHRISTMAS_VIDEO_ID = "E8gmARGvPlI";
 const YOUTUBE_VIDEOS: Partial<Record<string, string>> = {
   "cat-1-100": LAST_CHRISTMAS_VIDEO_ID,
-  "cat-1-200": "yXQViqx6GMY",
+  "cat-1-200": "fRyhqobl0sk",
   "cat-1-300": "InirRv-mJOs",
   "cat-1-400": "dlfo7DnTE2Y",
   "cat-1-500": "5w9Vv_US_xE",
