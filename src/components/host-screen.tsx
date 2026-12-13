@@ -234,6 +234,15 @@ export function HostScreen({ initialState }: HostScreenProps) {
                     Afspil normalt
                   </button>
                 )}
+                {karaoke && (
+                  <button
+                    type="button"
+                    className="quiz-button bg-[var(--teal)] px-4 py-2"
+                    onClick={() => sendAction({ type: "play-original-audio" })}
+                  >
+                    Afspil original
+                  </button>
+                )}
                 {activeQuestion.audioSrc && !karaoke && (
                   <button
                     type="button"
