@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { QuizGrid } from "@/components/quiz-grid";
 import { useGameState } from "@/hooks/use-game-state";
 import { formatRevealDuration } from "@/lib/audio";
-import { getSpeedrunClipDurationsForPoints, KARAOKE_ORIGINAL_VIDEOS, KARAOKE_YOUTUBE_VIDEOS } from "@/lib/quiz-data";
+import { getKaraokeOriginalAudioSrc, getSpeedrunClipDurationsForPoints } from "@/lib/quiz-data";
 import { getQuestionById } from "@/lib/selectors";
 import { type GameState, type Team } from "@/types/game";
 
@@ -224,7 +224,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
                   </button>
                 )}
 
-                {KARAOKE_YOUTUBE_VIDEOS[activeQuestion.id] && (
+                {getKaraokeOriginalAudioSrc(activeQuestion.id) && (
                   <button
                     type="button"
                     className="quiz-button bg-[var(--teal)] px-4 py-2"
@@ -233,7 +233,7 @@ export function HostScreen({ initialState }: HostScreenProps) {
                     Afspil normalt
                   </button>
                 )}
-                {KARAOKE_ORIGINAL_VIDEOS[activeQuestion.id] && (
+                {getKaraokeOriginalAudioSrc(activeQuestion.id) && (
                   <button
                     type="button"
                     className="quiz-button bg-[var(--teal)] px-4 py-2"

@@ -2,8 +2,7 @@ import {
   createInitialQuestions,
   CATEGORY_NAMES,
   getDefaultRevealDurationForQuestion,
-  KARAOKE_YOUTUBE_VIDEOS,
-  KARAOKE_ORIGINAL_VIDEOS,
+  getKaraokeOriginalAudioSrc,
 } from "@/lib/quiz-data";
 import {
   type GameState,
@@ -112,12 +111,8 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
       if (!currentState.activeQuestion) {
         return currentState;
       }
-      if (action.type === "play-audio-normally" &&
-        !Object.hasOwn(KARAOKE_YOUTUBE_VIDEOS, currentState.activeQuestion.questionId)) {
-        return currentState;
-      }
-      if (action.type === "play-original-audio" &&
-        !Object.hasOwn(KARAOKE_ORIGINAL_VIDEOS, currentState.activeQuestion.questionId)) {
+      if (action.type !== "resume-audio" &&
+        !getKaraokeOriginalAudioSrc(currentState.activeQuestion.questionId)) {
         return currentState;
       }
 
@@ -142,6 +137,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           ...currentState.activeQuestion,
           isAnswerRevealed: true,
         },
+        isAudioPaused: false,
         updatedAt: Date.now(),
       };
     }
