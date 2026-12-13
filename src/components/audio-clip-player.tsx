@@ -121,7 +121,9 @@ export function AudioClipPlayer({
     }
     if (!audio || !src || !enabled) return;
 
-    if (justRevealed || command === "normal") {
+    if (command === "original" && originalSrc) {
+      start(originalSrc, "full");
+    } else if (justRevealed || command === "normal") {
       window.clearInterval(timer.current);
       audio.playbackRate = 1;
       if (audio.ended && justRevealed) return;
@@ -132,8 +134,6 @@ export function AudioClipPlayer({
         playingClip.current = true;
         if (audio.paused && !hostPaused) play(audio);
       }
-    } else if (command === "original" && originalSrc) {
-      start(originalSrc, "full");
     } else if (playbackNonce && (questionChanged || playbackNonce !== last.playbackNonce) && revealDuration) {
       start(src, revealDuration, karaoke);
     }

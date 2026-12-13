@@ -142,7 +142,10 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
           isAnswerRevealed: true,
           audioStarted: true,
         },
-        audioControlCommand: null,
+        // The sound screen may receive a track selection and reveal in the same poll.
+        audioControlCommand: currentState.audioControlCommand === "original"
+          ? "original"
+          : null,
         isAudioPaused: false,
         updatedAt: Date.now(),
       };
