@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/.data/quiz-downloads/
 
 # debug
 npm-debug.log*
