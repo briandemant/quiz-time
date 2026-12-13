@@ -7,7 +7,7 @@ export const SPEEDRUN_CLIP_DURATIONS: Record<number, number[]> = {
   200: [0.4, 0.6, 0.8,  1.4,1.6],
   300: [0.3,0.5,  1, 2,  4,4.8],
   400: [0.5,   1, 2, 3, 4.3, 8],
-  500: [0.5, 1.1, 2, 3.65, 4.5, 7],
+  500: [0.5, 1.1, 2, 3.65, 4.5, 12],
 };
 
 const SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS: Record<number, number> = {
