@@ -144,6 +144,15 @@ h4,
   border-color: #fff4dfaa;
 }
 
+.xylophone-key:not(:disabled) {
+  cursor: pointer;
+}
+
+.xylophone-key:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .xylophone-key:not(.xylophone-key-unplayable)::before,
 .xylophone-key:not(.xylophone-key-unplayable)::after {
   content: "";
