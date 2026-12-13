@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AudioClipPlayer } from "@/components/audio-clip-player";
 import { useGameState } from "@/hooks/use-game-state";
 import { formatRevealDuration } from "@/lib/audio";
-import { getAudioSrcForQuestionId, getDefaultRevealDurationForQuestion, getKaraokeOriginalAudioSrc } from "@/lib/quiz-data";
+import { getAudioSrcForQuestionId, getDefaultRevealDurationForQuestion, getKaraokeOriginalAudioSrc, getSpeedrunClipDurationsForPoints } from "@/lib/quiz-data";
 import { getQuestionById } from "@/lib/selectors";
 import type { GameState } from "@/types/game";
 
@@ -26,6 +26,9 @@ export function SoundScreen({ initialState }: SoundScreenProps) {
   const [playMs, setPlayMs] = useState(1000);
   const [skipRatio, setSkipRatio] = useState(1);
   const originalSrc = activeQuestion && getKaraokeOriginalAudioSrc(activeQuestion.id);
+  const firstSpeedrunClip = activeQuestion?.categoryId === "cat-1"
+    ? getSpeedrunClipDurationsForPoints(activeQuestion.points)[0]
+    : undefined;
   const playOnReveal = activeQuestion?.categoryId === "cat-1" || Boolean(originalSrc);
   const speedrunDefault = getDefaultRevealDurationForQuestion("cat-1", 100);
 
@@ -98,6 +101,7 @@ export function SoundScreen({ initialState }: SoundScreenProps) {
         questionId={round?.questionId}
         src={round ? activeQuestion?.audioSrc : getAudioSrcForQuestionId("cat-1-100")}
         originalSrc={originalSrc}
+        firstSpeedrunClip={firstSpeedrunClip}
         revealDuration={round?.revealDuration}
         answerRevealed={playOnReveal && round?.isAnswerRevealed}
         playbackNonce={round?.playbackNonce}
@@ -107,7 +111,7 @@ export function SoundScreen({ initialState }: SoundScreenProps) {
         controlNonce={state.audioControlNonce}
         controlCommand={state.audioControlCommand}
         karaoke={originalSrc ? { rate, playSeconds: playMs / 1000, skipSeconds: playMs * skipRatio / 1000 } : undefined}
-        testDuration={originalSrc ? 8 : speedrunDefault}
+        testDuration={firstSpeedrunClip ?? (originalSrc ? 8 : speedrunDefault)}
       />
     </main>
   );

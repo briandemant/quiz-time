@@ -1,14 +1,9 @@
 import { POINT_VALUES, type QuizQuestion } from "@/types/game";
+import speedrunDurations from "./speedrun-durations.json";
 
 export const REVEAL_DURATIONS = [0.5, 0.75, 1, 2,3,5, 10] as const;
 
-export const SPEEDRUN_CLIP_DURATIONS: Record<number, number[]> = {
-  100: [0.2, 0.5, 0.75, 1, 1.8],
-  200: [0.4, 0.6, 1.4, 2.6, 4, 7],
-  300: [0.5, 1, 2, 4, 5.5, 7],
-  400: [0.4, 0.8, 1.1, 2, 3, 4.3],
-  500: [0.5, 1.1, 2, 3.65, 4.5, 12],
-};
+export const SPEEDRUN_CLIP_DURATIONS: Record<number, number[]> = speedrunDurations;
 
 const SPEEDRUN_DEFAULT_CLIP_DURATION_BY_POINTS: Record<number, number> = {
   100: 0.5,

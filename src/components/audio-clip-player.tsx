@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { getClipLength } from "@/lib/audio";
+import { getClipLength, getSpeedrunClipSrc } from "@/lib/audio";
 import type { GameState, RevealDuration } from "@/types/game";
 
 type KaraokeSettings = { rate: number; playSeconds: number; skipSeconds: number };
@@ -10,6 +10,7 @@ type AudioClipPlayerProps = {
   questionId?: string;
   src: string | undefined;
   originalSrc?: string;
+  firstSpeedrunClip?: number;
   revealDuration: RevealDuration | undefined;
   answerRevealed?: boolean;
   hostPaused?: boolean;
@@ -27,6 +28,7 @@ export function AudioClipPlayer({
   questionId,
   src,
   originalSrc,
+  firstSpeedrunClip,
   revealDuration,
   answerRevealed,
   hostPaused,
@@ -39,6 +41,9 @@ export function AudioClipPlayer({
   testDuration,
 }: AudioClipPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const preloadedSrc = questionId && firstSpeedrunClip !== undefined
+    ? getSpeedrunClipSrc(questionId, firstSpeedrunClip)
+    : src;
   const timer = useRef<number>(undefined);
   const playingClip = useRef(false);
   const [error, setError] = useState<string>();
@@ -58,7 +63,7 @@ export function AudioClipPlayer({
   }
 
   /** Starts a track and counts only time spent playing toward the clip limit. */
-  function start(file: string, duration: RevealDuration, settings?: KaraokeSettings) {
+  function start(file: string, duration: RevealDuration, settings?: KaraokeSettings, offset = 0) {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -67,7 +72,7 @@ export function AudioClipPlayer({
     const clipLimit = getClipLength(duration);
     if (audio.getAttribute("src") !== file) audio.src = file;
     else if (audio.error) audio.load();
-    audio.currentTime = 0;
+    audio.currentTime = offset;
     audio.playbackRate = settings?.rate ?? 1;
     playingClip.current = true;
     play(audio);
@@ -95,6 +100,15 @@ export function AudioClipPlayer({
     }, 25);
   }
 
+  /** Uses a file that ends on its own for each timed Speedrun play. */
+  function startClue(file: string, duration: RevealDuration) {
+    if (questionId && firstSpeedrunClip !== undefined && typeof duration === "number") {
+      start(getSpeedrunClipSrc(questionId, duration), "full");
+    } else {
+      start(file, duration, karaoke);
+    }
+  }
+
   /** Reports rejected playback without treating a cancelled play as an error. */
   function play(audio: HTMLAudioElement) {
     void audio.play().catch((failure: DOMException) => {
@@ -116,26 +130,29 @@ export function AudioClipPlayer({
     if (questionChanged || stopNonce !== last.stopNonce || !enabled) stop();
     if (questionChanged) {
       setError(undefined);
-      if (audio && src && audio.getAttribute("src") !== src) audio.src = src;
+      if (audio && preloadedSrc && audio.getAttribute("src") !== preloadedSrc) audio.src = preloadedSrc;
       else if (audio?.currentTime) audio.currentTime = 0;
     }
     if (!audio || !src || !enabled) return;
 
+    const currentFile = audio.getAttribute("src");
+    const onSpeedrunClip = firstSpeedrunClip !== undefined && currentFile !== src;
     if (command === "original" && originalSrc) {
       start(originalSrc, "full");
     } else if (justRevealed || command === "normal") {
       window.clearInterval(timer.current);
       audio.playbackRate = 1;
-      if (audio.ended && justRevealed) return;
-      const file = justRevealed && audio.getAttribute("src") === originalSrc ? originalSrc : src;
-      if (audio.error || audio.ended || audio.getAttribute("src") !== file) {
-        start(file, "full");
+      if (audio.ended && justRevealed && !onSpeedrunClip) return;
+      const file = justRevealed && currentFile === originalSrc ? originalSrc : src;
+      if (audio.error || audio.ended || currentFile !== file) {
+        const offset = justRevealed && onSpeedrunClip ? audio.currentTime : 0;
+        start(file, "full", undefined, offset);
       } else {
         playingClip.current = true;
         if (audio.paused && !hostPaused) play(audio);
       }
     } else if (playbackNonce && (questionChanged || playbackNonce !== last.playbackNonce) && revealDuration) {
-      start(src, revealDuration, karaoke);
+      startClue(src, revealDuration);
     }
 
     if (playingClip.current) {
@@ -146,7 +163,7 @@ export function AudioClipPlayer({
 
   useEffect(() => {
     applyHostCommand();
-  }, [enabled, questionId, src, stopNonce, controlNonce, playbackNonce, answerRevealed, hostPaused]);
+  }, [enabled, questionId, preloadedSrc, src, stopNonce, controlNonce, playbackNonce, answerRevealed, hostPaused]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -163,8 +180,8 @@ export function AudioClipPlayer({
     <>
       <audio
         ref={audioRef}
-        src={src}
-        preload="metadata"
+        src={preloadedSrc}
+        preload={firstSpeedrunClip === undefined ? "metadata" : "auto"}
         onEnded={stop}
         onError={(event) => {
           stop();
@@ -177,7 +194,7 @@ export function AudioClipPlayer({
           type="button"
           className="quiz-button px-4 py-2"
           disabled={!enabled}
-          onClick={() => start(src, testDuration, karaoke)}
+          onClick={() => startClue(src, testDuration)}
         >
           Test lyd{karaoke && " (8 s)"}
         </button>

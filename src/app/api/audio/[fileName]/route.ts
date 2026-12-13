@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 const AUDIO_DIR = path.join(process.cwd(), ".data", "audio");
 const DOWNLOAD_DIR = path.join(process.cwd(), ".data", "quiz-downloads");
-const DOWNLOADED_TRACK = /^cat-(?:1-[1-5]00|2-[1-5]00-(?:karaoke|original))\.mp3$/;
+const DOWNLOADED_TRACK = /^cat-(?:(?:1-[1-5]00|2-[1-5]00-(?:karaoke|original))\.mp3|1-[1-5]00-clip-\d{1,5}\.wav)$/;
 
 function guessContentType(fileName: string): string {
   const ext = path.extname(fileName).toLowerCase();

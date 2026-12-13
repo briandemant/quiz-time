@@ -1,5 +1,9 @@
 import type { RevealDuration } from "@/types/game";
 
+export function getSpeedrunClipSrc(questionId: string, seconds: number): string {
+  return `/api/audio/${questionId}-clip-${Math.round(seconds * 1000)}.wav`;
+}
+
 export function getClipLength(duration: RevealDuration): number | null {
   if (duration === "full") {
     return null;
