@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { applyAction, createInitialState } from "@/lib/game-store";
 import { getSharedGameState, updateSharedGameState } from "@/lib/shared-game-storage";
-import { getAudioSrcForQuestionId, getPromptForQuestionId, XYLOPHONE_SONGS } from "@/lib/quiz-data";
+import { getAudioSrcForQuestionId, getPromptForQuestionId, migrateChronologyQuestion, XYLOPHONE_SONGS } from "@/lib/quiz-data";
 import type { GameState, HostAction } from "@/types/game";
 
 const dataDir = path.join(process.cwd(), ".data");
@@ -39,7 +39,8 @@ export async function getStoredGameState(): Promise<GameState> {
 
 /** Applies defaults to older saves and preserves the input when no changes are needed. */
 function migrateGameState(parsedState: GameState): GameState {
-  const migratedQuestions = parsedState.questions.map((question) => {
+  const migratedQuestions = parsedState.questions.map((savedQuestion) => {
+    const question = migrateChronologyQuestion(savedQuestion);
     const expectedAudioSrc = getAudioSrcForQuestionId(question.id);
     const xylophoneSong = XYLOPHONE_SONGS[question.id];
     const answer = xylophoneSong?.title ?? question.answer;

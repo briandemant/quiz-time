@@ -57,6 +57,8 @@ const PROMPT_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-3-500": "Hvilken rækkefølge?",
 };
 
+const christmasTime = { title: "Christmas Time - Bryan Adams", release: "1985" };
+
 const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
   Record<string, { title: string; release: string }[]>
 > = {
@@ -78,7 +80,7 @@ const CHRONOLOGY_SONGS_BY_QUESTION_ID: Partial<
   "cat-3-400": [
     { title: "It’s the Most Wonderful Time of the Year - Andy Williams", release: "1963" },
     { title: "Mary’s Boy Child / Oh My Lord - Boney M.", release: "1978" },
-    { title: "Fairytale of New York - The Pogues feat. Kirsty MacColl", release: "1987" },
+    christmasTime,
   ],
   "cat-3-500": [
     { title: "Rudolph the Red-Nosed Reindeer - Gene Autry", release: "1949" },
@@ -123,6 +125,21 @@ function getChronologyAnswer(questionId: string): string | null {
   return sortedSongs
     .map((song) => `${song.title}, ${song.release}`)
     .join("<br>");
+}
+
+/** Updates the old Kronologi 400 song in place in the saved clue order. */
+export function migrateChronologyQuestion(question: QuizQuestion): QuizQuestion {
+  if (question.id !== "cat-3-400") return question;
+
+  const songs = question.chronologySongs;
+  const oldTitle = "Fairytale of New York - The Pogues feat. Kirsty MacColl";
+  if (!songs?.some((song) => song.title === oldTitle)) return question;
+
+  return {
+    ...question,
+    chronologySongs: songs.map((song) => song.title === oldTitle ? christmasTime : song),
+    answer: getChronologyAnswer(question.id) ?? question.answer,
+  };
 }
 
 /** Returns the clip URL for questions that can use recorded audio. */
