@@ -99,6 +99,7 @@ export function SoundScreen({ initialState }: SoundScreenProps) {
 
       <AudioClipPlayer
         questionId={round?.questionId}
+        selectionId={round?.selectionId}
         src={round ? activeQuestion?.audioSrc : getAudioSrcForQuestionId("cat-1-100")}
         originalSrc={originalSrc}
         firstSpeedrunClip={firstSpeedrunClip}

@@ -6,8 +6,17 @@ import type { GameState, RevealDuration } from "@/types/game";
 
 type KaraokeSettings = { rate: number; playSeconds: number; skipSeconds: number };
 
+const SELECTION_CUES = [
+  "/audio/christmas-reveal.mp3",
+  "/audio/happy-bells-notification.mp3",
+  "/audio/magic-festive-melody.mp3",
+  "/audio/magic-wand-sparkle.mp3",
+  "/audio/relaxing-bell-chime.mp3",
+];
+
 type AudioClipPlayerProps = {
   questionId?: string;
+  selectionId?: string;
   src: string | undefined;
   originalSrc?: string;
   firstSpeedrunClip?: number;
@@ -26,6 +35,7 @@ type AudioClipPlayerProps = {
 /** Plays local clues and applies host commands without reloading on settings changes. */
 export function AudioClipPlayer({
   questionId,
+  selectionId,
   src,
   originalSrc,
   firstSpeedrunClip,
@@ -50,6 +60,7 @@ export function AudioClipPlayer({
   const [error, setError] = useState<string>();
   const previous = useRef({
     questionId,
+    selectionId,
     playbackNonce: undefined as number | undefined,
     stopNonce,
     controlNonce,
@@ -124,16 +135,23 @@ export function AudioClipPlayer({
   const applyHostCommand = useEffectEvent(() => {
     const audio = audioRef.current;
     const last = previous.current;
-    previous.current = { questionId, playbackNonce, stopNonce, controlNonce, answerRevealed };
+    previous.current = { questionId, selectionId, playbackNonce, stopNonce, controlNonce, answerRevealed };
     const questionChanged = questionId !== last.questionId;
-    const justRevealed = answerRevealed && (questionChanged || !last.answerRevealed);
+    const selectionChanged = selectionId !== last.selectionId;
+    const justRevealed = answerRevealed && (questionChanged || selectionChanged || !last.answerRevealed);
     const command = controlNonce !== last.controlNonce ? controlCommand : null;
 
-    if (questionChanged || stopNonce !== last.stopNonce || !enabled) stop();
-    if (questionChanged) {
+    const stoppedByHost = stopNonce !== last.stopNonce;
+    if (questionChanged || selectionChanged || stoppedByHost || !enabled) stop();
+    if (questionChanged || selectionChanged) {
       setError(undefined);
       if (audio && preloadedSrc && audio.getAttribute("src") !== preloadedSrc) audio.src = preloadedSrc;
       else if (audio?.currentTime) audio.currentTime = 0;
+    }
+    const cue = selectionCueRef.current;
+    if (enabled && cue && selectionId && selectionChanged && !stoppedByHost && !playbackNonce && !answerRevealed && !command) {
+      cue.src = SELECTION_CUES[Math.floor(Math.random() * SELECTION_CUES.length)];
+      play(cue);
     }
     if (!audio || !src || !enabled) return;
 
@@ -153,12 +171,8 @@ export function AudioClipPlayer({
         playingClip.current = true;
         if (audio.paused && !hostPaused) play(audio);
       }
-    } else if (playbackNonce && (questionChanged || playbackNonce !== last.playbackNonce) && revealDuration) {
+    } else if (playbackNonce && (questionChanged || selectionChanged || playbackNonce !== last.playbackNonce) && revealDuration) {
       startClue(src, revealDuration);
-    } else if (questionChanged && firstSpeedrunClip !== undefined && selectionCueRef.current) {
-      const cue = selectionCueRef.current;
-      cue.currentTime = 0;
-      play(cue);
     }
 
     if (playingClip.current) {
@@ -169,7 +183,7 @@ export function AudioClipPlayer({
 
   useEffect(() => {
     applyHostCommand();
-  }, [enabled, questionId, preloadedSrc, src, stopNonce, controlNonce, playbackNonce, answerRevealed, hostPaused]);
+  }, [enabled, questionId, selectionId, preloadedSrc, src, stopNonce, controlNonce, playbackNonce, answerRevealed, hostPaused]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -186,7 +200,7 @@ export function AudioClipPlayer({
 
   return (
     <>
-      <audio ref={selectionCueRef} src="/audio/christmas-reveal.mp3" preload="auto" />
+      <audio ref={selectionCueRef} />
       <audio
         ref={audioRef}
         src={preloadedSrc}

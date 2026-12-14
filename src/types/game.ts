@@ -26,6 +26,7 @@ export type Team = {
 
 export type ActiveQuestion = {
   questionId: string;
+  selectionId?: string;
   revealDuration: RevealDuration;
   isAnswerRevealed: boolean;
   playbackNonce: number;

@@ -49,6 +49,7 @@ export function applyAction(currentState: GameState, action: HostAction): GameSt
         ...currentState,
         activeQuestion: {
           questionId: action.questionId,
+          selectionId: crypto.randomUUID(),
           revealDuration: getDefaultRevealDurationForQuestion(question.categoryId, question.points),
           isAnswerRevealed: false,
           playbackNonce: 0,

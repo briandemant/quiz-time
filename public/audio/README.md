@@ -7,10 +7,10 @@ WAV clues from the MP3s. The app needs these WAVs for the timed buttons.
 Kronologi and Transmogrif use text clues. Hits uses xylophone clues. None of
 these rounds needs an MP3. Edit the Hits titles and bars in `src/lib/quiz-data.ts`.
 
-The Speedrun selection cue is [Christmas Reveal Tones](https://mixkit.co/free-sound-effects/christmas/)
-from Mixkit ([Sound Effects Free License](https://mixkit.co/license/modal/sfxFree)).
-The file `christmas-reveal.mp3` trims the quiet tail, uses a short fade, and
-matches the other cue candidates at about −20 LUFS (measured loudness).
+The Sound screen plays a random cue when the host selects a question. The five
+selection cues are from Mixkit ([Sound Effects Free License](https://mixkit.co/license/modal/sfxFree)):
+Christmas Reveal Tones, Happy Bells Notification, Magic Festive Melody, Magic
+Wand Sparkle, and Relaxing Bell Chime. The cues are trimmed and use a short fade.
 
 For a protected Vercel preview, run `node stage-vercel-audio.mjs` before
 deploying from the project directory with `vercel deploy --environment preview`.
