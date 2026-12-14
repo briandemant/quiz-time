@@ -98,16 +98,29 @@ function getReleaseSortValue(release: string): number {
   return Number.parseInt(yearMatch[0], 10);
 }
 
-function shuffleSongs(songs: { title: string; release: string }[]): {
-  title: string;
-  release: string;
-}[] {
-  const randomized = [...songs];
+type ChronologySongs = NonNullable<QuizQuestion["chronologySongs"]>;
 
-  for (let i = randomized.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [randomized[i], randomized[j]] = [randomized[j], randomized[i]];
-  }
+/** Checks whether the songs are ordered from oldest to newest. */
+function isChronological(songs: ChronologySongs): boolean {
+  return songs.every((song, index) => index === 0 ||
+    getReleaseSortValue(songs[index - 1].release) <= getReleaseSortValue(song.release));
+}
+
+function hasDifferentReleaseYears(songs: ChronologySongs): boolean {
+  return songs.some((song) => getReleaseSortValue(song.release) !== getReleaseSortValue(songs[0].release));
+}
+
+/** Shuffles the clue list while excluding the answer order whenever the years differ. */
+function shuffleSongs(songs: ChronologySongs): ChronologySongs {
+  const randomized = [...songs];
+  if (!hasDifferentReleaseYears(songs)) return randomized;
+
+  do {
+    for (let i = randomized.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [randomized[i], randomized[j]] = [randomized[j], randomized[i]];
+    }
+  } while (isChronological(randomized));
 
   return randomized;
 }
@@ -127,18 +140,21 @@ function getChronologyAnswer(questionId: string): string | null {
     .join("<br>");
 }
 
-/** Updates the old Kronologi 400 song in place in the saved clue order. */
+/** Updates the old Kronologi 400 song and fixes any saved clues that give away the answer. */
 export function migrateChronologyQuestion(question: QuizQuestion): QuizQuestion {
-  if (question.id !== "cat-3-400") return question;
+  if (question.categoryId !== "cat-3" || !question.chronologySongs?.length) return question;
 
   const songs = question.chronologySongs;
   const oldTitle = "Fairytale of New York - The Pogues feat. Kirsty MacColl";
-  if (!songs?.some((song) => song.title === oldTitle)) return question;
+  const needsReplacement = question.id === "cat-3-400" && songs.some((song) => song.title === oldTitle);
+  const updatedSongs = needsReplacement ? songs.map((song) => song.title === oldTitle ? christmasTime : song) : songs;
+  const needsShuffle = isChronological(updatedSongs) && hasDifferentReleaseYears(updatedSongs);
+  if (!needsReplacement && !needsShuffle) return question;
 
   return {
     ...question,
-    chronologySongs: songs.map((song) => song.title === oldTitle ? christmasTime : song),
-    answer: getChronologyAnswer(question.id) ?? question.answer,
+    chronologySongs: needsShuffle ? shuffleSongs(updatedSongs) : updatedSongs,
+    answer: needsReplacement ? getChronologyAnswer(question.id) ?? question.answer : question.answer,
   };
 }
 
