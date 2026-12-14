@@ -46,9 +46,9 @@ export const TRANSMOGRIF_ANSWERS: Partial<Record<string, string>> = {
 export const XYLOPHONE_SONGS: Partial<Record<string, { title: string; notes: string }>> = {
   "cat-5-100": { title: "Højt fra træets grønne top", notes: "|egfdeCg|agecde|" },
   "cat-5-200": { title: "Bjælleklang", notes: "|cagfc|ccagfd|" },
-  "cat-5-300": { title: "Jeg så julemanden kysse mor", notes: "|cdegaC|bge|" },
+  "cat-5-300": { title: "Et barn er født i Bethelem", notes: "|cfcfg|aXagf|" },
   "cat-5-400": { title: "Glade jul", notes: "|gage|gage|" },
-  "cat-5-500": { title: "Et barn er født i Bethelem", notes: "|cfcfg|aXagf|" },
+  "cat-5-500": { title: "Jeg så julemanden kysse mor", notes: "|cdegaC|bge|" },
 };
 
 const PROMPT_BY_QUESTION_ID: Partial<Record<string, string>> = {
