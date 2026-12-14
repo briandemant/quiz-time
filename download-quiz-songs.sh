@@ -26,11 +26,32 @@ while read -r name video_id; do
     failed=1
     continue
   fi
+  download_dir="$output_dir"
+  if [[ "$name" == cat-2-* ]]; then
+    download_dir=$(mktemp -d "$output_dir/$name-source.XXXXXX")
+  fi
+  downloaded_mp3="$download_dir/$name.mp3"
   if ! yt-dlp --no-playlist --no-overwrites --extract-audio --audio-format mp3 \
-    --embed-metadata --output "$output_dir/$name.%(ext)s" "https://www.youtube.com/watch?v=$video_id" </dev/null \
-    || [[ ! -s "$mp3" ]]; then
+    --embed-metadata --output "$download_dir/$name.%(ext)s" "https://www.youtube.com/watch?v=$video_id" </dev/null \
+    || [[ ! -s "$downloaded_mp3" ]]; then
     printf 'Download failed: %s (%s)\n' "$name" "$video_id" >&2
     failed=1
+    continue
+  fi
+  if [[ "$name" == cat-2-* ]]; then
+    seek=0
+    filters=()
+    case "$name" in
+      cat-2-100-original) seek=13; filters=(-af 'afade=t=in:st=0:d=2') ;;
+      cat-2-500-original) seek=10; filters=(-af 'afade=t=in:st=0:d=3') ;;
+    esac
+    if ffmpeg -hide_banner -loglevel error -nostdin -n -ss "$seek" -i "$downloaded_mp3" \
+      -map 0:a:0 -t 60 ${filters[@]+"${filters[@]}"} -c:a libmp3lame -q:a 2 "$download_dir/trimmed.mp3"; then
+      mv "$download_dir/trimmed.mp3" "$mp3"
+    else
+      printf 'Trim failed: %s\n' "$name" >&2
+      failed=1
+    fi
   fi
 done <<'SONGS'
 cat-1-100 E8gmARGvPlI
