@@ -52,6 +52,7 @@ export function AudioClipPlayer({
 }: AudioClipPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const selectionCuesRef = useRef<HTMLDivElement | null>(null);
+  const lastCueIndex = useRef(-1);
   const preloadedSrc = questionId && firstSpeedrunClip !== undefined
     ? getSpeedrunClipSrc(questionId, firstSpeedrunClip)
     : src;
@@ -150,8 +151,13 @@ export function AudioClipPlayer({
     }
     if (enabled && selectionId && selectionChanged && !stoppedByHost && !playbackNonce && !answerRevealed && !command) {
       const cues = selectionCuesRef.current?.querySelectorAll("audio");
-      const cue = cues?.[Math.floor(Math.random() * cues.length)];
-      if (cue) {
+      if (cues?.length) {
+        const previousIndex = lastCueIndex.current;
+        const excludePrevious = cues.length > 1 && previousIndex >= 0;
+        const draw = Math.floor(Math.random() * (cues.length - Number(excludePrevious)));
+        const index = excludePrevious && draw >= previousIndex ? draw + 1 : draw;
+        const cue = cues[index];
+        lastCueIndex.current = index;
         cue.currentTime = 0;
         play(cue);
       }
