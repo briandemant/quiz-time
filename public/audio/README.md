@@ -9,7 +9,8 @@ these rounds needs an MP3. Edit the Hits titles and bars in `src/lib/quiz-data.t
 
 The Speedrun selection cue is [Christmas Reveal Tones](https://mixkit.co/free-sound-effects/christmas/)
 from Mixkit ([Sound Effects Free License](https://mixkit.co/license/modal/sfxFree)).
-The file `christmas-reveal.mp3` trims the quiet tail and uses a short fade.
+The file `christmas-reveal.mp3` trims the quiet tail, uses a short fade, and
+matches the other cue candidates at about −20 LUFS (measured loudness).
 
 For a protected Vercel preview, run `node stage-vercel-audio.mjs` before
 deploying from the project directory with `vercel deploy --environment preview`.
