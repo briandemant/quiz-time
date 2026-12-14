@@ -5,7 +5,8 @@ import type { GameState, HostAction } from "@/types/game";
 
 const POLL_INTERVAL_MS = 1000;
 
-export function useGameState(initialState: GameState) {
+/** Keeps a screen in sync and lets audio playback check for host commands more often. */
+export function useGameState(initialState: GameState, pollIntervalMs = POLL_INTERVAL_MS) {
   const [state, setState] = useState<GameState>(initialState);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -20,12 +21,19 @@ export function useGameState(initialState: GameState) {
   }, []);
 
   useEffect(() => {
+    let refreshing = false;
     const timer = window.setInterval(() => {
-      void refresh();
-    }, POLL_INTERVAL_MS);
+      if (refreshing) return;
+      refreshing = true;
+      void refresh().catch(() => {
+        // Keep the last state and retry on the next check.
+      }).finally(() => {
+        refreshing = false;
+      });
+    }, pollIntervalMs);
 
     return () => window.clearInterval(timer);
-  }, [refresh]);
+  }, [pollIntervalMs, refresh]);
 
   const sendAction = useCallback(async (action: HostAction) => {
     setIsSaving(true);

@@ -15,10 +15,11 @@ type SoundScreenProps = {
 const PLAYBACK_RATES = [0.25, 0.5, 1, 1.5, 2];
 const PLAY_MS = [200, 400, 800, 1000];
 const SKIP_RATIOS = [1, 2, 3, 4];
+const SOUND_POLL_INTERVAL_MS = 250;
 
 /** Plays quiz audio from the server and keeps Broken Karaoke settings on the sound screen. */
 export function SoundScreen({ initialState }: SoundScreenProps) {
-  const { state } = useGameState(initialState);
+  const { state } = useGameState(initialState, SOUND_POLL_INTERVAL_MS);
   const round = state.activeQuestion;
   const activeQuestion = getQuestionById(state, round?.questionId);
   const [audioEnabled, setAudioEnabled] = useState(false);
