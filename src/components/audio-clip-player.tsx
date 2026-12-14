@@ -41,6 +41,7 @@ export function AudioClipPlayer({
   testDuration,
 }: AudioClipPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const selectionCueRef = useRef<HTMLAudioElement | null>(null);
   const preloadedSrc = questionId && firstSpeedrunClip !== undefined
     ? getSpeedrunClipSrc(questionId, firstSpeedrunClip)
     : src;
@@ -60,6 +61,7 @@ export function AudioClipPlayer({
     window.clearInterval(timer.current);
     playingClip.current = false;
     audioRef.current?.pause();
+    selectionCueRef.current?.pause();
   }
 
   /** Starts a track and counts only time spent playing toward the clip limit. */
@@ -153,6 +155,10 @@ export function AudioClipPlayer({
       }
     } else if (playbackNonce && (questionChanged || playbackNonce !== last.playbackNonce) && revealDuration) {
       startClue(src, revealDuration);
+    } else if (questionChanged && firstSpeedrunClip !== undefined && selectionCueRef.current) {
+      const cue = selectionCueRef.current;
+      cue.currentTime = 0;
+      play(cue);
     }
 
     if (playingClip.current) {
@@ -167,9 +173,11 @@ export function AudioClipPlayer({
 
   useEffect(() => {
     const audio = audioRef.current;
+    const selectionCue = selectionCueRef.current;
     return () => {
       window.clearInterval(timer.current);
       audio?.pause();
+      selectionCue?.pause();
       playingClip.current = false;
       // A development effect remount can reapply the first play command.
       previous.current.playbackNonce = undefined;
@@ -178,6 +186,7 @@ export function AudioClipPlayer({
 
   return (
     <>
+      <audio ref={selectionCueRef} src="/audio/christmas-reveal.mp3" preload="auto" />
       <audio
         ref={audioRef}
         src={preloadedSrc}
