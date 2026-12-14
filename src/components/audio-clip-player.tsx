@@ -51,7 +51,7 @@ export function AudioClipPlayer({
   testDuration,
 }: AudioClipPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const selectionCueRef = useRef<HTMLAudioElement | null>(null);
+  const selectionCuesRef = useRef<HTMLDivElement | null>(null);
   const preloadedSrc = questionId && firstSpeedrunClip !== undefined
     ? getSpeedrunClipSrc(questionId, firstSpeedrunClip)
     : src;
@@ -72,7 +72,7 @@ export function AudioClipPlayer({
     window.clearInterval(timer.current);
     playingClip.current = false;
     audioRef.current?.pause();
-    selectionCueRef.current?.pause();
+    selectionCuesRef.current?.querySelectorAll("audio").forEach((cue) => cue.pause());
   }
 
   /** Starts a track and counts only time spent playing toward the clip limit. */
@@ -148,10 +148,13 @@ export function AudioClipPlayer({
       if (audio && preloadedSrc && audio.getAttribute("src") !== preloadedSrc) audio.src = preloadedSrc;
       else if (audio?.currentTime) audio.currentTime = 0;
     }
-    const cue = selectionCueRef.current;
-    if (enabled && cue && selectionId && selectionChanged && !stoppedByHost && !playbackNonce && !answerRevealed && !command) {
-      cue.src = SELECTION_CUES[Math.floor(Math.random() * SELECTION_CUES.length)];
-      play(cue);
+    if (enabled && selectionId && selectionChanged && !stoppedByHost && !playbackNonce && !answerRevealed && !command) {
+      const cues = selectionCuesRef.current?.querySelectorAll("audio");
+      const cue = cues?.[Math.floor(Math.random() * cues.length)];
+      if (cue) {
+        cue.currentTime = 0;
+        play(cue);
+      }
     }
     if (!audio || !src || !enabled) return;
 
@@ -187,11 +190,11 @@ export function AudioClipPlayer({
 
   useEffect(() => {
     const audio = audioRef.current;
-    const selectionCue = selectionCueRef.current;
+    const selectionCues = selectionCuesRef.current?.querySelectorAll("audio");
     return () => {
       window.clearInterval(timer.current);
       audio?.pause();
-      selectionCue?.pause();
+      selectionCues?.forEach((cue) => cue.pause());
       playingClip.current = false;
       // A development effect remount can reapply the first play command.
       previous.current.playbackNonce = undefined;
@@ -200,7 +203,9 @@ export function AudioClipPlayer({
 
   return (
     <>
-      <audio ref={selectionCueRef} />
+      <div ref={selectionCuesRef} hidden>
+        {SELECTION_CUES.map((cue) => <audio key={cue} src={cue} preload="auto" />)}
+      </div>
       <audio
         ref={audioRef}
         src={preloadedSrc}
