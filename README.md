@@ -2,6 +2,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Run `./start.sh` with Docker running to test the quiz with live Sound screen
+updates. Each run starts a fresh local Redis container. Press Ctrl-C to stop
+the quiz and remove the container and its game state.
+
 First, run the development server:
 
 ```bash

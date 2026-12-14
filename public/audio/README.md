@@ -16,6 +16,6 @@ For a protected Vercel preview, run `node stage-vercel-audio.mjs` before
 deploying from the project directory with `vercel deploy --environment preview`.
 The script copies the required tracks and clips into `public/audio/quiz/`.
 These files are not tracked in Git, so deploy from the machine that has them.
-The Preview environment needs `KV_REST_API_URL` and `KV_REST_API_TOKEN` from
-the connected Redis store. Keep Vercel Authentication on: anyone with access
+The Preview environment needs `REDIS_URL` from the connected Redis store.
+Keep Vercel Authentication on: anyone with access
 to the preview can view answers and control the shared game.

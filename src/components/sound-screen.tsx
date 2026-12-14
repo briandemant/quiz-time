@@ -10,6 +10,7 @@ import type { GameState } from "@/types/game";
 
 type SoundScreenProps = {
   initialState: GameState;
+  streamUpdates: boolean;
 };
 
 const PLAYBACK_RATES = [0.25, 0.5, 1, 1.5, 2];
@@ -18,8 +19,8 @@ const SKIP_RATIOS = [1, 2, 3, 4];
 const SOUND_POLL_INTERVAL_MS = 250;
 
 /** Plays quiz audio from the server and keeps Broken Karaoke settings on the sound screen. */
-export function SoundScreen({ initialState }: SoundScreenProps) {
-  const { state } = useGameState(initialState, SOUND_POLL_INTERVAL_MS);
+export function SoundScreen({ initialState, streamUpdates }: SoundScreenProps) {
+  const { state } = useGameState(initialState, SOUND_POLL_INTERVAL_MS, streamUpdates);
   const round = state.activeQuestion;
   const activeQuestion = getQuestionById(state, round?.questionId);
   const [audioEnabled, setAudioEnabled] = useState(false);
