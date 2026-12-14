@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { applyAction, createInitialState } from "@/lib/game-store";
 import { getSharedGameState, updateSharedGameState } from "@/lib/shared-game-storage";
-import { getAudioSrcForQuestionId, getPromptForQuestionId, migrateChronologyQuestion, XYLOPHONE_SONGS } from "@/lib/quiz-data";
+import { getAudioSrcForQuestionId, getPromptForQuestionId, migrateChronologyQuestion, TRANSMOGRIF_ANSWERS, XYLOPHONE_SONGS } from "@/lib/quiz-data";
 import type { GameState, HostAction } from "@/types/game";
 
 const dataDir = path.join(process.cwd(), ".data");
@@ -43,7 +43,7 @@ function migrateGameState(parsedState: GameState): GameState {
     const question = migrateChronologyQuestion(savedQuestion);
     const expectedAudioSrc = getAudioSrcForQuestionId(question.id);
     const xylophoneSong = XYLOPHONE_SONGS[question.id];
-    const answer = xylophoneSong?.title ?? question.answer;
+    const answer = xylophoneSong?.title ?? TRANSMOGRIF_ANSWERS[question.id] ?? question.answer;
     const prompt = xylophoneSong ? getPromptForQuestionId(question.id) : question.prompt;
     return question.audioSrc === expectedAudioSrc && question.answer === answer && question.prompt === prompt
       ? question

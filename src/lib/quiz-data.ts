@@ -33,12 +33,14 @@ const ANSWER_BY_QUESTION_ID: Partial<Record<string, string>> = {
   "cat-2-300": "<i>Michael Bublé</i><br>It’s Beginning to Look a Lot Like Christmas",
   "cat-2-400": "<i>Justin Bieber</i><br>Mistletoe",
   "cat-2-500": "<i>Kelly Clarkson</i><br>Underneath the Tree",
+};
 
+export const TRANSMOGRIF_ANSWERS: Partial<Record<string, string>> = {
   "cat-4-100": "<i>The Jackson 5</i><br>Santa Claus Is Comin’ to Town",
-  "cat-4-200": "<i>Shu-bi-dua</i><br>Den Himmelblå",
-  "cat-4-300": "<i>Rasmus Seebach</i><br>Der’ noget i december",
-  "cat-4-400": "<i>MC Einar</i><br>Jul, det’ cool",
-  "cat-4-500": "<i>Jullerup Færgeby</i><br>Fire strømper uden fod",
+  "cat-4-200": "<i>MC Einar</i><br>Jul, det’ cool",
+  "cat-4-300": "<i>Jullerup Færgeby</i><br>Fire strømper uden fod",
+  "cat-4-400": "<i>Shu-bi-dua</i><br>Den Himmelblå",
+  "cat-4-500": "<i>Rasmus Seebach</i><br>Der’ noget i december",
 };
 
 export const XYLOPHONE_SONGS: Partial<Record<string, { title: string; notes: string }>> = {
@@ -227,6 +229,7 @@ export function createInitialQuestions(): QuizQuestion[] {
           XYLOPHONE_SONGS[questionId]?.title ??
           getChronologyAnswer(questionId) ??
           ANSWER_BY_QUESTION_ID[questionId] ??
+          TRANSMOGRIF_ANSWERS[questionId] ??
           `${categoryName}: ${defaultAnswers[pointIndex]}`,
         prompt: getPromptForQuestionId(questionId),
         asked: false,
