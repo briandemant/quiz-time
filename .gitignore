@@ -24,6 +24,7 @@
 .DS_Store
 *.pem
 /.data/quiz-downloads/
+/public/audio/quiz/
 
 # debug
 npm-debug.log*

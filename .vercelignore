@@ -1,0 +1,6 @@
+.data/
+.next/
+.serena/
+.env*
+server.log
+*.tsbuildinfo

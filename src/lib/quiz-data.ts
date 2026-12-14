@@ -127,7 +127,7 @@ function getChronologyAnswer(questionId: string): string | null {
 
 /** Returns the clip URL for questions that can use recorded audio. */
 export function getAudioSrcForQuestionId(questionId: string): string | undefined {
-  if (XYLOPHONE_SONGS[questionId]) return undefined;
+  if (!/^cat-[12]-[1-5]00$/.test(questionId)) return undefined;
 
   return `/api/audio/${AUDIO_FILE_BY_QUESTION_ID[questionId] ?? `${questionId}.mp3`}`;
 }

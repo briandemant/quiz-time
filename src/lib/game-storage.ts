@@ -1,11 +1,13 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { applyAction, createInitialState } from "@/lib/game-store";
+import { getSharedGameState, updateSharedGameState } from "@/lib/shared-game-storage";
 import { getAudioSrcForQuestionId, getPromptForQuestionId, XYLOPHONE_SONGS } from "@/lib/quiz-data";
 import type { GameState, HostAction } from "@/types/game";
 
 const dataDir = path.join(process.cwd(), ".data");
 const stateFilePath = path.join(dataDir, "game-state.json");
+const useSharedStorage = process.env.VERCEL === "1" && process.env.VERCEL_ENV !== "development";
 
 async function ensureStateFile(): Promise<void> {
   await mkdir(dataDir, { recursive: true });
@@ -20,10 +22,23 @@ async function ensureStateFile(): Promise<void> {
 
 /** Reads saved state and writes back any defaults that older saves need. */
 export async function getStoredGameState(): Promise<GameState> {
+  if (useSharedStorage) {
+    const state = await getSharedGameState();
+    return migrateGameState(state) === state ? state : updateSharedGameState(migrateGameState);
+  }
+
   await ensureStateFile();
   const rawState = await readFile(stateFilePath, "utf8");
   const parsedState = JSON.parse(rawState) as GameState;
+  const migratedState = migrateGameState(parsedState);
+  if (migratedState !== parsedState) {
+    await writeFile(stateFilePath, JSON.stringify(migratedState, null, 2), "utf8");
+  }
+  return migratedState;
+}
 
+/** Applies defaults to older saves and preserves the input when no changes are needed. */
+function migrateGameState(parsedState: GameState): GameState {
   const migratedQuestions = parsedState.questions.map((question) => {
     const expectedAudioSrc = getAudioSrcForQuestionId(question.id);
     const xylophoneSong = XYLOPHONE_SONGS[question.id];
@@ -59,7 +74,7 @@ export async function getStoredGameState(): Promise<GameState> {
     return parsedState;
   }
 
-  const migratedState: GameState = {
+  return {
     ...parsedState,
     audioStopNonce: migratedAudioStopNonce,
     audioControlNonce: migratedAudioControlNonce,
@@ -68,12 +83,13 @@ export async function getStoredGameState(): Promise<GameState> {
     questions: migratedQuestions,
     updatedAt: Date.now(),
   };
-
-  await writeFile(stateFilePath, JSON.stringify(migratedState, null, 2), "utf8");
-  return migratedState;
 }
 
+/** Saves the result of a host action in the active game store. */
 export async function dispatchStoredAction(action: HostAction): Promise<GameState> {
+  if (useSharedStorage) {
+    return updateSharedGameState((state) => applyAction(migrateGameState(state), action));
+  }
   const currentState = await getStoredGameState();
   const nextState = applyAction(currentState, action);
   await writeFile(stateFilePath, JSON.stringify(nextState, null, 2), "utf8");
